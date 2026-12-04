@@ -16,6 +16,12 @@ from .text_analyzer import level_for
 from .url_checker import check_url_heuristics
 
 KASPI = "kaspi.kz"
+# Доверенные домены банков (сам домен и его поддомены; никаких «похожих» окончаний).
+BANK_DOMAINS: dict[str, tuple[str, ...]] = {
+    "kaspi": (KASPI,),
+    "halyk": ("halykbank.kz", "homebank.kz"),
+}
+BANK_BRANDS = ("kaspi", "halyk", "homebank")  # бренды для поиска подделок в домене QR
 
 # Типичные слова «генераторов» фейковых чеков — не названия банков.
 FAKE_RE = re.compile(
@@ -58,7 +64,8 @@ PERSON_LINE_RE = re.compile(
 )
 KASPI_LABEL_RE = re.compile(
     r"(?im)(тип перевода|№\s*квитанции|номер квитанции|дата и время(?:\s+по\s+астане)?|"
-    r"комиссия|отправитель|жіберуші|откуда|получатель|алушы)\s*[:\-–]?\s*"
+    r"комиссия|отправитель|жіберуші|откуда|получатель|алушы|"
+    r"дата операции|номер чека|номер операции|номер транзакции|плательщик|төлеуші)\s*[:\-–]?\s*"
 )
 
 # Ключи, которые могут встретиться в query/fragment QR. Это не «официальный формат чека»,
@@ -125,6 +132,8 @@ T = {
                      "QR-дағы нөмір ({q}) чектегі нөмірмен ({t}) сәйкес емес"),
     "num_match": ("Номер в QR и на чеке совпадает ({v})",
                   "QR-дағы және чектегі нөмір сәйкес ({v})"),
+    "halyk_partial": ("Чек Halyk разобран частично: сверьте сумму, дату и номер с приложением банка",
+                      "Halyk чегі ішінара талданды: соманы, күнді және нөмірді банк қолданбасымен салыстырыңыз"),
     "disclaimer": ("Это эвристическая проверка, а не подтверждение банка. "
                    "Скачайте чек, не доверяйте скрину — проверьте поступление в своём приложении банка.",
                    "Бұл эвристикалық тексеру, банктің растауы емес. "
@@ -414,6 +423,21 @@ def is_official_kaspi(host: str | None) -> bool:
     return h == KASPI or h.endswith("." + KASPI)
 
 
+def official_bank(host: str | None) -> str | None:
+    """'kaspi' | 'halyk' | None: хост равен официальному домену банка или является его поддоменом."""
+    if not host:
+        return None
+    h = host.lower().rstrip(".")
+    for bank, domains in BANK_DOMAINS.items():
+        if any(h == d or h.endswith("." + d) for d in domains):
+            return bank
+    return None
+
+
+def is_official_bank(host: str | None) -> bool:
+    return official_bank(host) is not None
+
+
 def _clean_person(raw: str | None) -> str | None:
     if not raw:
         return None
@@ -441,6 +465,9 @@ def _kaspi_labeled(text: str) -> dict[str, str]:
         ("получател", "recipient"),
         ("алушы", "recipient"),
         ("комисс", "commission"),
+        ("номер", "receipt_number"),
+        ("плательщик", "sender"),
+        ("төлеуші", "sender"),
         ("тип перевода", "transfer_type"),
         ("откуда", "source"),
     )
@@ -500,6 +527,25 @@ def _unlabeled_recipient(text: str, skip: set[str]) -> str | None:
     return None
 
 
+HALYK_RE = re.compile(
+    r"(?i)halyk|\b[hн][aа]\W?[l1!|iіu][yуu][kк]|homebank|h[o0]me\s*bank|халык|халық|народный\s+банк|народного\s+банка"
+)
+
+
+def detect_bank(text: str, parsed: dict | None = None) -> str | None:
+    """Банк по тексту чека: 'halyk' (Halyk / Homebank / Народный), 'kaspi' или None. QR-домен проверяется раньше."""
+    if parsed and parsed.get("bank"):
+        return parsed["bank"]
+    t = text or ""
+    h = bool(HALYK_RE.search(t))
+    k = bool(re.search(r"(?i)\bk[aа][sсз][pр][iі1!l|]|\bк[аa][сcз][рp][iі1!l|]", t))
+    if h and not k:
+        return "halyk"
+    if k and not h:
+        return "kaspi"
+    return None
+
+
 def extract_fields(text: str) -> dict:
     t = text or ""
     labeled = _kaspi_labeled(t)
@@ -540,12 +586,12 @@ def extract_fields(text: str) -> dict:
 
 def parse_qr(payload: str | None) -> dict:
     raw = (payload or "").strip()
-    out = {"raw": raw, "is_url": False, "host": None, "official": False, "lookalike": False,
+    out = {"raw": raw, "is_url": False, "host": None, "official": False, "lookalike": False, "bank": None,
            "amount": None, "date": None, "receipt_number": None, "url": None}
     if not raw:
         return out
     url = raw if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", raw) else (
-        "https://" + raw if re.match(r"^(www\.)?kaspi\.kz\b", raw, re.I) else None
+        "https://" + raw if re.match(r"^(www\.)?(?:kaspi\.kz|halykbank\.kz|homebank\.kz)\b", raw, re.I) else None
     )
     # Если это не явный URL — всё равно ищем сумму/дату/номер в тексте QR.
     blob = raw
@@ -553,7 +599,7 @@ def parse_qr(payload: str | None) -> dict:
         try:
             sp = urlparse(url)
             host = (sp.hostname or "").lower().rstrip(".")
-            out.update(is_url=True, host=host, url=url, official=is_official_kaspi(host))
+            out.update(is_url=True, host=host, url=url, official=is_official_bank(host), bank=official_bank(host))
             if host and not out["official"]:
                 # подделка kaspi в чужом домене / опечатка — по тем же эвристикам, что и проверка ссылок
                 score, reasons, _ = check_url_heuristics(url)
@@ -664,7 +710,7 @@ def analyze_receipt(ocr_text: str, qr_payload: str | None, lang: str = "ru",
         findings.append(("yellow", "no_qr", {}))
     elif qr["is_url"] and official:
         findings.append(("green", "qr_official", {}))
-    elif qr["is_url"] and (qr["lookalike"] or (qr["host"] and "kaspi" in qr["host"].replace("-", "").replace(".", ""))):
+    elif qr["is_url"] and (qr["lookalike"] or (qr["host"] and any(b in qr["host"].replace("-", "").replace(".", "") for b in BANK_BRANDS))):
         findings.append(("red", "qr_lookalike", {}))
         force_red = True
     elif qr["is_url"]:
@@ -672,6 +718,12 @@ def analyze_receipt(ocr_text: str, qr_payload: str | None, lang: str = "ru",
         force_red = True
     else:
         findings.append(("yellow", "qr_not_url", {}))
+
+    bank = qr.get("bank") or detect_bank(ocr_text or "", p)
+    fields["bank"] = bank
+    fields["partial"] = bank == "halyk"
+    if bank == "halyk":
+        findings.append(("yellow", "halyk_partial", {}))
 
     if fields["amount"] is not None:
         findings.append(("green", "amount_ok", {"v": fields["amount_raw"]}))
@@ -819,7 +871,7 @@ def analyze_receipt(ocr_text: str, qr_payload: str | None, lang: str = "ru",
             clean_noqr, risk = True, 30
     elif not official:
         level, risk = "yellow", 45
-    elif not required_ok:
+    elif not required_ok or bank == "halyk":  # Halyk: разбор частичный, зелёным не делаем
         level, risk = "yellow", 35
     else:
         level, risk = "green", 10
@@ -845,6 +897,8 @@ def analyze_receipt(ocr_text: str, qr_payload: str | None, lang: str = "ru",
         "reasons_kk": [_t(k, "kk", **kw) for _, k, kw in findings] + [_t("disclaimer", "kk")],
         "disclaimer": _t("disclaimer", lang),
         "no_qr": no_qr,
+        "bank": bank,
+        "partial": bank == "halyk",
         "clean_noqr": clean_noqr,
         "verdict_title": (_t("no_qr", lang).split(" — ")[0] if no_qr and level != "red" else None),
     }

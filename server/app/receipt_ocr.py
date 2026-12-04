@@ -134,8 +134,11 @@ def vote(parsed: list[dict], texts: list[str]) -> dict:
     best["invalid_date"] = next((p["invalid_date"] for p in parsed if p.get("invalid_date")), None) \
         if sum(1 for p in parsed if p.get("invalid_date")) > half else None
     best["status_failed"] = sum(1 for p in parsed if p.get("status_failed")) > half
-    for b in ("status_ok", "kaspi_mark", "fiscal"):
+    for b in ("status_ok", "kaspi_mark", "halyk_mark", "fiscal"):
         best[b] = any(p.get(b) for p in parsed)
+    best["bank"] = ("halyk" if best.get("halyk_mark") and not best.get("kaspi_mark")
+                    else "kaspi" if best.get("kaspi_mark") and not best.get("halyk_mark") else None)
+    best["partial"] = best["bank"] == "halyk"
     dis = [rc.datetimes_disagree(rc.iter_receipt_datetimes(t)) for t in texts]
     best["_disagree"] = next((d for d in dis if d), None) if sum(1 for d in dis if d) > half else None
     best["_voted"] = True
