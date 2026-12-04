@@ -1,0 +1,5 @@
+tesseract-ocr
+tesseract-ocr-rus
+tesseract-ocr-kaz
+libzbar0
+ffmpeg

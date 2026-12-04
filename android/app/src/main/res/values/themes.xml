@@ -1,0 +1,25 @@
+<resources>
+    <style name="Theme.Shield" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sh_primary</item>
+        <item name="colorOnPrimary">@color/sh_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sh_primary_soft</item>
+        <item name="colorSecondary">@color/sh_primary</item>
+        <item name="colorSurface">@color/sh_surface</item>
+        <item name="colorOnSurface">@color/sh_ink</item>
+        <item name="colorOutline">@color/sh_stroke</item>
+        <item name="android:windowBackground">@color/sh_bg</item>
+        <item name="android:statusBarColor">@color/sh_bg</item>
+        <item name="android:navigationBarColor">@color/sh_bg</item>
+        <item name="android:textColorPrimary">@color/sh_ink</item>
+        <item name="android:textColorSecondary">@color/sh_muted</item>
+        <item name="android:textColorHint">@color/sh_muted</item>
+    </style>
+    <style name="Theme.Shield.Transparent" parent="Theme.Material3.DayNight.Dialog.Alert">
+        <item name="colorPrimary">@color/sh_primary</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+</resources>

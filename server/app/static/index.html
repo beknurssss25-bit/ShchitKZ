@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Щит от мошенников KZ — демо API</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:20px auto;padding:0 12px;background:#0f172a;color:#e2e8f0}
+h1{font-size:22px}textarea,input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:16px}
+button{margin:8px 0 18px;padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:16px}
+.card{padding:12px;border-radius:10px;margin-bottom:18px;white-space:pre-wrap}.green{background:#14532d}.yellow{background:#713f12}.red{background:#7f1d1d}</style></head>
+<body><h1>🛡 Щит от мошенников KZ — сервер работает</h1>
+<p>Проверка без приложения (для жюри). API: <a href="/docs" style="color:#93c5fd">/docs</a></p>
+<label>Номер телефона</label><input id="ph" value="+7 000 000 00 01"><button onclick="num()">Проверить номер</button><div id="r1"></div>
+<label>Ссылка</label><input id="url" value="http://kaspi-bonus.xyz/login"><button onclick="url_()">Проверить ссылку</button><div id="r2"></div>
+<label>Текст СМС / сообщения</label><textarea id="tx" rows="3">Служба безопасности банка. Ваш счёт заблокирован, срочно назовите код из СМС.</textarea><button onclick="txt()">Проверить текст</button><div id="r3"></div>
+<label>Аудио (WAV/OGG/MP3)</label><input type="file" id="au" accept="audio/*"><button onclick="aud()">Проверить голос</button><div id="r4"></div>
+<script>
+function show(id,j){const d=document.getElementById(id);d.className='card '+(j.level||'');d.textContent=JSON.stringify(j,null,1)}
+async function num(){show('r1',await (await fetch('/check-number?phone='+encodeURIComponent(ph.value))).json())}
+async function post(p,b){return (await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})).json()}
+async function url_(){show('r2',await post('/check-url',{url:url.value}))}
+async function txt(){show('r3',await post('/check-text',{text:tx.value}))}
+async function aud(){const f=new FormData();f.append('file',au.files[0]);document.getElementById('r4').textContent='Анализ…';show('r4',await (await fetch('/analyze-audio',{method:'POST',body:f})).json())}
+</script></body></html>

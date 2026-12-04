@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тёмная тема -->
+<resources>
+    <color name="sh_bg">#0A1220</color>
+    <color name="sh_surface">#121C2F</color>
+    <color name="sh_surface_var">#1A2640</color>
+    <color name="sh_stroke">#26354F</color>
+    <color name="sh_ink">#E8EEF9</color>
+    <color name="sh_muted">#95A4BE</color>
+    <color name="sh_primary">#9DB9EE</color>
+    <color name="sh_on_primary">#0A1B38</color>
+    <color name="sh_primary_soft">#1E3359</color>
+    <color name="risk_red">#C8372D</color>
+    <color name="risk_amber">#A96400</color>
+    <color name="risk_green">#1F7A4B</color>
+    <color name="risk_unknown">#4F5B70</color>
+    <color name="risk_red_soft">#3A1B1B</color>
+    <color name="risk_amber_soft">#3A2C10</color>
+    <color name="risk_green_soft">#12301F</color>
+</resources>

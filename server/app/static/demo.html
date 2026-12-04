@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3a">
+<title>Shield KZ — Антимошенник KZ</title>
+<meta name="description" content="Shield KZ: SMS, WhatsApp, нөмір, сілтеме, Kaspi чегі және ЖИ дауысын тексеру. INNOFEST Qyzylorda 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 13v17c0 14 10 25 24 30 14-5 24-16 24-30V13z' fill='%232563eb'/%3E%3Cpath d='M21 32l8 8 15-17' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1b3a;--bg2:#10244d;--card:#fff;--ink:#0f1b33;--mut:#5b6b88;--line:#e3e9f4;--pri:#2563eb;--pri2:#1d4ed8;
+--red:#dc2626;--redbg:#fef2f2;--yel:#d97706;--yelbg:#fffbeb;--grn:#16a34a;--grnbg:#f0fdf4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:#eef2f9;color:var(--ink);line-height:1.45;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,27,58,.96);backdrop-filter:blur(8px);color:#fff}
+.top .in{max-width:880px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px;flex:1;min-width:0;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+.lang{display:flex;background:#1b3366;border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#bcd0f5;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--bg)}
+.nav{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#cfe0ff;text-decoration:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:#17306100;border:1px solid #2b4b8c}
+.nav a:active{background:#2b4b8c}
+.hero{background:linear-gradient(160deg,var(--bg) 0%,#16367a 100%);color:#fff;padding:26px 16px 34px}
+.hero .in{max-width:880px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.2}
+.hero p{margin:0 0 14px;color:#cfe0ff;font-size:15px;max-width:640px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{font-size:12px;font-weight:700;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:4px 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:16px;padding:13px 20px;cursor:pointer;text-decoration:none;min-height:48px}
+.btn:active{background:var(--pri2)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:#ffffff1f;border:1px solid #ffffff55}
+.btn.sec{background:#e8efff;color:var(--pri2)}
+main{max-width:880px;margin:0 auto;padding:14px 12px 30px}
+section.card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 10px #0b1b3a14}
+section.card h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:8px}
+section.card h2 .ic{font-size:20px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+label.l{display:block;font-weight:700;font-size:13px;color:var(--mut);margin:0 0 6px}
+textarea,input[type=text],input[type=tel],input[type=url]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#f8faff;color:var(--ink);outline:none}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--pri);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:13.5px;text-align:left;cursor:pointer;color:var(--ink);max-width:100%;line-height:1.3}
+.chip:active{background:#eef3ff}
+.chip b{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-right:6px;color:#fff;vertical-align:1px}
+.chip b.r{background:var(--red)}.chip b.g{background:var(--grn)}.chip b.y{background:var(--yel)}
+.row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.row .grow{flex:1;min-width:0}
+.file{display:flex;align-items:center;gap:10px;border:2px dashed #b7c6e6;border-radius:14px;padding:14px;background:#f8faff;cursor:pointer;margin-bottom:10px}
+.file input{display:none}
+.file .t{flex:1;min-width:0;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .t.has{color:var(--ink);font-weight:600}
+.res{margin-top:12px}
+.spin{display:flex;align-items:center;gap:12px;background:#eef3ff;border:1px solid #cddcff;border-radius:14px;padding:14px;color:var(--pri2);font-weight:700}
+.spin i{width:22px;height:22px;border-radius:50%;border:3px solid #bcd0f5;border-top-color:var(--pri);animation:sp .8s linear infinite;flex:none}
+.spin small{font-weight:600;color:var(--mut);margin-left:auto;white-space:nowrap}
+@keyframes sp{to{transform:rotate(360deg)}}
+.verdict{border-radius:16px;border:2px solid;padding:14px}
+.verdict.red{background:var(--redbg);border-color:#fca5a5}
+.verdict.yellow{background:var(--yelbg);border-color:#fcd34d}
+.verdict.green{background:var(--grnbg);border-color:#86efac}
+.vh{display:flex;gap:12px;align-items:center}
+.vi{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex:none}
+.red .vi{background:var(--red)}.yellow .vi{background:var(--yel)}.green .vi{background:var(--grn)}
+.vt{font-size:18px;font-weight:800;line-height:1.2}
+.red .vt{color:#991b1b}.yellow .vt{color:#92400e}.green .vt{color:#166534}
+.vs{font-size:13px;color:var(--mut);margin-top:2px}
+.meter{height:8px;border-radius:99px;background:#0000001a;margin:12px 0 4px;overflow:hidden}
+.meter div{height:100%;border-radius:99px}
+.red .meter div{background:var(--red)}.yellow .meter div{background:var(--yel)}.green .meter div{background:var(--grn)}
+.mlab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+ul.rs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+ul.rs li{display:flex;gap:9px;font-size:14.5px;align-items:flex-start}
+ul.rs li:before{content:"•";font-weight:900;flex:none;width:18px;text-align:center}
+ul.rs li.r:before{content:"✕";color:var(--red)}ul.rs li.y:before{content:"!";color:var(--yel)}ul.rs li.g:before{content:"✓";color:var(--grn)}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.tr{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px;color:#334155}
+.err{background:var(--yelbg);border:1.5px solid #fcd34d;border-radius:14px;padding:12px;font-size:14px}
+.err .btn{margin-top:8px;min-height:40px;padding:8px 14px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.pill.on{background:#dcfce7;color:#166534}.pill.off{background:#fef3c7;color:#92400e}.pill.chk{background:#e8efff;color:var(--pri2)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.three{display:grid;gap:10px;grid-template-columns:1fr}
+.col{border-radius:14px;padding:13px;border:1.5px solid}
+.col h3{margin:0 0 2px;font-size:16px}.col .ru{font-size:11.5px;opacity:.75;margin:0 0 8px}
+.col ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:5px}
+.c1{background:#f1f5f9;border-color:#cbd5e1}.c2{background:#eef2ff;border-color:#c7d2fe}.c3{background:#ecfdf5;border-color:#a7f3d0}
+.small{font-size:12px;color:var(--mut)}
+.apk{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.apk .meta{flex:1;min-width:200px}
+.hash{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;color:var(--mut)}
+footer{background:var(--bg);color:#cfe0ff;padding:22px 16px 34px;font-size:14px}
+footer .in{max-width:880px;margin:0 auto}
+footer b{color:#fff}
+footer .auth{display:grid;gap:5px;margin:10px 0}
+footer .sm{font-size:12px;opacity:.7;margin-top:10px}
+@media(min-width:720px){.three{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand"><svg viewBox="0 0 64 64"><path d="M32 4 8 13v17c0 14 10 25 24 30 14-5 24-16 24-30V13z" fill="#2563eb"/><path d="M21 32l8 8 15-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shield KZ</span></div>
+    <div class="lang" role="group" aria-label="Language"><button id="lk" class="on" onclick="setLang('kk')">ҚАЗ</button><button id="lr" onclick="setLang('ru')">РУС</button></div>
+  </div>
+  <nav class="nav">
+    <a href="#sms" data-i="nav_sms"></a><a href="#num" data-i="nav_num"></a><a href="#url" data-i="nav_url"></a><a href="#rcpt" data-i="nav_rcpt"></a><a href="#voice" data-i="nav_voice"></a><a href="#who" data-i="nav_who"></a><a href="#apk" data-i="nav_apk"></a>
+  </nav>
+</header>
+
+<div class="hero"><div class="in">
+  <div class="tags"><span>INNOFEST Qyzylorda 2026</span><span>AI Software</span><span>Заң мен тәртіп</span><span>v2.5.2</span></div>
+  <h1 data-i="h1"></h1>
+  <p data-i="lead"></p>
+  <a class="btn" href="#sms" data-i="try"></a>
+  <a class="btn ghost" href="#apk" data-i="get_apk"></a>
+</div></div>
+
+<main>
+<!-- SMS -->
+<section class="card" id="sms">
+  <h2><span class="ic">💬</span><span data-i="t_sms"></span></h2>
+  <p class="sub" data-i="s_sms"></p>
+  <div class="chips" id="smsEx"></div>
+  <label class="l" for="smsText" data-i="l_sms"></label>
+  <textarea id="smsText" data-ph="ph_sms" maxlength="4000"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn grow" id="smsBtn" onclick="checkText()" data-i="check"></button></div>
+  <div class="res" id="smsRes" aria-live="polite"></div>
+</section>
+
+<!-- NUMBER -->
+<section class="card" id="num">
+  <h2><span class="ic">📞</span><span data-i="t_num"></span></h2>
+  <p class="sub" data-i="s_num"></p>
+  <div class="chips" id="numEx"></div>
+  <label class="l" for="numIn" data-i="l_num"></label>
+  <input id="numIn" type="tel" inputmode="tel" placeholder="+7 7XX XXX XX XX" maxlength="32" autocomplete="off">
+  <div class="row" style="margin-top:10px"><button class="btn grow" id="numBtn" onclick="checkNum()" data-i="check"></button></div>
+  <div class="res" id="numRes" aria-live="polite"></div>
+</section>
+
+<!-- URL -->
+<section class="card" id="url">
+  <h2><span class="ic">🔗</span><span data-i="t_url"></span></h2>
+  <p class="sub" data-i="s_url"></p>
+  <div class="chips" id="urlEx"></div>
+  <label class="l" for="urlIn" data-i="l_url"></label>
+  <input id="urlIn" type="url" inputmode="url" placeholder="https://..." maxlength="1000" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <div class="row" style="margin-top:10px"><button class="btn grow" id="urlBtn" onclick="checkUrl()" data-i="check"></button></div>
+  <div class="res" id="urlRes" aria-live="polite"></div>
+</section>
+
+<!-- RECEIPT -->
+<section class="card" id="rcpt">
+  <h2><span class="ic">🧾</span><span data-i="t_rcpt"></span></h2>
+  <p class="sub" data-i="s_rcpt"></p>
+  <label class="file"><input id="rcptFile" type="file" accept="image/*,application/pdf" onchange="fileChosen('rcptFile','rcptName')"><span style="font-size:26px">📎</span><span class="t" id="rcptName" data-i="pick_rcpt"></span></label>
+  <div class="chips" id="rcptEx"></div>
+  <div class="row"><button class="btn grow" id="rcptBtn" onclick="checkRcpt()" data-i="check"></button></div>
+  <div class="res" id="rcptRes" aria-live="polite"></div>
+</section>
+
+<!-- VOICE -->
+<section class="card" id="voice">
+  <h2><span class="ic">🎙️</span><span data-i="t_voice"></span></h2>
+  <p class="sub" data-i="s_voice"></p>
+  <div><span class="pill chk" id="vPill"></span></div>
+  <label class="file"><input id="voiceFile" type="file" accept="audio/*,.ogg,.opus,.oga,.m4a,.mp3,.wav,.aac,.amr" onchange="fileChosen('voiceFile','voiceName')"><span style="font-size:26px">🎤</span><span class="t" id="voiceName" data-i="pick_voice"></span></label>
+  <div class="chips" id="voiceEx"></div>
+  <div class="row"><button class="btn grow" id="voiceBtn" onclick="checkVoice()" data-i="check"></button></div>
+  <div class="res" id="voiceRes" aria-live="polite"></div>
+  <p class="note" data-i="voice_note"></p>
+</section>
+
+<!-- WHO -->
+<section class="card" id="who">
+  <h2><span class="ic">🧩</span><span data-i="t_who"></span></h2>
+  <p class="sub" data-i="s_who"></p>
+  <div class="three">
+    <div class="col c1"><h3 data-i="c1h"></h3><p class="ru" data-i="c1r"></p><ul id="c1"></ul></div>
+    <div class="col c2"><h3 data-i="c2h"></h3><p class="ru" data-i="c2r"></p><ul id="c2"></ul></div>
+    <div class="col c3"><h3 data-i="c3h"></h3><p class="ru" data-i="c3r"></p><ul id="c3"></ul></div>
+  </div>
+  <p class="note" data-i="who_note"></p>
+</section>
+
+<!-- APK -->
+<section class="card" id="apk">
+  <h2><span class="ic">📱</span><span data-i="t_apk"></span></h2>
+  <p class="sub" data-i="s_apk"></p>
+  <div class="apk">
+    <div class="meta"><b id="apkVer">Shield KZ 2.5.7 (полная, офлайн)</b> <span class="small">· Android · <span id="apkSize">583 MB</span></span>
+      <div class="hash">SHA-256: <span id="apkSha">…</span></div></div>
+    <a class="btn" id="apkBtn" href="/download/ShieldKZ-2.5.7-full.apk" download data-i="dl"></a>
+  </div>
+  <p class="note" data-i="apk_note"></p>
+  <p class="note"><a id="apkDBtn" href="/download/ShieldKZ-2.5.6-debug.apk" download style="color:var(--pri2)" data-i="apk_debug"></a> <span class="small">· <span id="apkDSize">6.3 MB</span></span>
+  <span class="hash">SHA-256: <span id="apkDSha">…</span></span></p>
+</section>
+</main>
+
+<footer><div class="in">
+  <b data-i="f_title"></b>
+  <div class="auth">
+    <div>👤 <b>Елтаев Бекнұр Ерболұлы</b> — <span data-i="f_author"></span></div>
+    <div>👩‍🏫 <b>Серік Динара Серікқызы</b> — <span data-i="f_sup"></span></div>
+    <div>🤝 <b>Сатпаев Ерсаин Ермекұлы</b> — <span data-i="f_co"></span></div>
+    <div>🏫 Т. Көмекбаев атындағы №250 мектеп-лицей</div>
+  </div>
+  <div class="sm" data-i="f_small"></div>
+</div></footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TX={
+kk:{
+nav_sms:"SMS/WhatsApp",nav_num:"Нөмір",nav_url:"Сілтеме",nav_rcpt:"Kaspi чегі",nav_voice:"Дауыс",nav_who:"Кім не жасады",nav_apk:"APK",
+h1:"Алаяқтан қорғайтын қазақша ЖИ-көмекші",
+lead:"SMS мен WhatsApp мәтінін, нөмірді, сілтемені, Kaspi чегін және дауыстық хабарламаны (ЖИ дауысы ма, нақты адам ба) бір жерде тексеріңіз. Төменде өзіңіз көре аласыз.",
+try:"Тексеріп көру",get_apk:"APK жүктеу",check:"Тексеру",
+t_sms:"SMS/WhatsApp мәтіні",s_sms:"Күдікті хабарламаны қойып, «Тексеру» батырмасын басыңыз немесе мысалды таңдаңыз.",
+l_sms:"Хабарлама мәтіні",ph_sms:"Мәтінді осында қойыңыз…",
+t_num:"Нөмір",s_num:"Нөмірдің форматы, шағымдар базасы және бір реттік нөмір белгілері.",l_num:"Телефон нөмірі",
+t_url:"Сілтеме",s_url:"Сервер сілтемені ашпайды — тек мекенжайдың өзін талдайды (қауіпсіз).",l_url:"Сілтеме",
+t_rcpt:"Kaspi чегі",s_rcpt:"Чектің фотосын, скриншотын немесе PDF жүктеңіз. QR-сыз чек те оқылады.",pick_rcpt:"Фото немесе PDF таңдау",
+t_voice:"Дауыс",s_voice:"Дауыстық хабарламаны жүктеңіз: дауыс ЖИ жасаған ба, әлде нақты адамдікі ме, және онда алаяқтық сөздер бар ма.",pick_voice:"Аудио файл таңдау (ogg, mp3, wav, m4a)",
+voice_note:"Бұл — баға, дәлел емес. Ең жаңа ЖИ дауыстарын ажырату қиын, нашар байланыс кейде ЖИ-ге ұқсайды. Ақша не код сұраса — адамға өзіңіз қайта қоңырау шалыңыз.",
+v_chk:"Негізгі сервер тексерілуде…",v_on:"Дауыс сервері қосулы",v_off:"Дауыс сервері қазір қолжетімсіз",
+v_off_msg:"Дауысты талдайтын ауыр модельдер (wav2vec2, Whisper) жобаның негізгі серверінде (жеке компьютер) жұмыс істейді, ол қазір өшірулі немесе байланыс жоқ. Басқа тексерулер (мәтін, нөмір, сілтеме, чек) осы бетте толық жұмыс істейді. Дауыс функциясын APK қосымшасында көруге болады.",
+v_busy:"Дауыс сервері қазір бос емес. Бір минуттан кейін қайталап көріңіз.",v_rate:"Тым көп сұраныс. Бірнеше минуттан кейін қайталаңыз.",v_big:"Файл тым үлкен (12 МБ-тан аспауы керек).",
+t_who:"Дайын / ЖИ / Біздің жұмыс",s_who:"Ережеге сәйкес: дайын алынғанын, ЖИ атқарғанын және өзіміз жасағанымызды бөлек көрсетеміз.",
+c1h:"Дайын (дайын құралдар)",c1r:"Готовое (готовые инструменты)",
+c2h:"ЖИ не істейді",c2r:"Что делает ИИ",
+c3h:"Біздің жұмыс",c3r:"Наша работа",
+who_note:"Мәтін талдауында нейросеть жоқ: ол біздің өз ережелеріміз (салмақтары бар тіркестер). Getcontact кілті бұл демода қосылмаған.",
+t_apk:"Қосымшаны жүктеу",s_apk:"Android қосымшасы: қоңырау кезінде үнсіз қорғау, SMS, сілтеме, QR, чек және дауыс тексеруі.",dl:"APK жүктеу",
+apk_note:"Орнату үшін Android-те «белгісіз көздерден орнатуға» рұқсат беріңіз. Файл 2.5.1 нұсқасының үстіне орнатылады.",apk_debug:"Debug нұсқасы (APK, 2.5.2)",
+f_title:"Авторлар",f_author:"11-сынып оқушысы, автор",f_sup:"жетекші",f_co:"бірлесіп орындаушы",
+f_small:"INNOFEST Qyzylorda 2026 · AI Software · Заң мен тәртіп. Бұл эвристикалық және ЖИ бағасы, банктің немесе құқық қорғау органының растауы емес.",
+running:"Тексеру басталды…",stage_up:"Файл жіберілуде…",stage_an:"Талдау…",stage_ocr:"Чек мәтіні танылуда…",stage_voice:"Дауыс талданып жатыр…",
+sec:"с",retry:"Қайта тексеру",
+e_net:"Серверге қосылу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.",e_gen:"Тексеру кезінде қате шықты.",e_empty:"Алдымен мәтін енгізіңіз.",e_file:"Алдымен файл таңдаңыз.",e_429:"Тым көп сұраныс. Бір минуттан кейін қайталаңыз.",e_413:"Файл тым үлкен.",
+risk:"Тәуекел",low:"төмен",high:"жоғары",
+txt_r:"Алаяқтық белгілері анық!",txt_y:"Күдікті — абай болыңыз",txt_g:"Алаяқтық белгілері табылмады",
+txt_r_s:"Жауап бермеңіз, код айтпаңыз, сілтемеге өтпеңіз.",txt_y_s:"Кейбір белгілер бар. Жіберушіні басқа жолмен тексеріңіз.",txt_g_s:"Ережелер бойынша қауіп жоқ. Бірақ сақ болыңыз.",
+no_reasons:"Күдікті сөз тіркестері табылмады.",
+num_r:"Алаяқ деп белгіленген нөмір",num_s:"Күдікті нөмір: шағым бар",num_h:"Қауіп жоғары",num_y:"Белгісіз нөмір — абай болыңыз",num_g:"Қауіп төмен",
+num_rs:"Тұтқаны қойыңыз, ақша аудармаңыз, код айтпаңыз.",num_ys:"Шағым жоқ, бірақ нөмір расталмаған.",num_ss:"Базада шағым бар: сақ болыңыз, ақша аудармаңыз.",num_gs:"Базада шағым жоқ.",
+num_est:"Бұл баға: форматқа, шағымдар базасына және бір реттік нөмір белгілеріне негізделген.",
+num_complaints:"Шағымдар саны",num_demo:"демо-база",
+url_r:"Қауіпті сілтеме (фишинг белгілері)",url_y:"Күдікті сілтеме",url_g:"Айқын қауіп белгілері жоқ",url_rs:"Сілтемеге өтпеңіз, деректер енгізбеңіз.",url_ys:"Ашпас бұрын мекенжайды мұқият қараңыз.",url_gs:"Бірақ сілтеме қауіпсіз дегенді білдірмейді.",
+rc_r:"Жалған немесе күдікті чек",rc_y:"Тексеру қажет: ақша түскенін Kaspi-де көріңіз",rc_g:"Чектен күдікті белгі табылмады",
+rc_rs:"Ақша түскен жоқ деп санаңыз, Kaspi қосымшасынан тексеріңіз.",rc_ys:"Фото бойынша ақша түскенін растау мүмкін емес.",rc_gs:"Бұл эвристика, банк растауы емес.",
+rc_noqr:"QR-сыз чек",rc_fields:"Танылған деректер",
+vc_ai:"Дауыс ЖИ жасаған болуы мүмкін",vc_real:"Дауыс нақты адамдікіне ұқсайды",vc_unsure:"Дауыс туралы белгісіз",vc_na:"Дауыс талдауы қолжетімсіз",
+vc_conf:"ЖИ ықтималдығы",vc_tr:"Дауыс мәтіні",vc_words:"Табылған алаяқтық сөздері",vc_lang:"Тіл",
+demo_tag:"мысал",
+ex_sms:[["r","Құрметті клиент! Kaspi шотыңыз бұғатталды. Қауіпсіздік қызметі: SMS-тағы кодты дереу айтыңыз, әйтпесе ақша жоғалады. Ешкімге айтпаңыз."],["r","Мама, это я, у меня новый номер. Срочно переведи 50 000 тенге на карту, потом всё объясню."],["g","Сәлем! Бүгін кешке сағат 7-де жиналамыз, келе жатқанда нан ала кел."],["g","Здравствуйте! Ваш заказ Wildberries прибыл в пункт выдачи. Срок хранения 5 дней."]],
+ex_num:[["+7 000 000 00 01","шағымдар бар (демо-база)"],["+7 000 000 00 10","1 шағым (демо-база)"],["+7 701 234 56 78","әдеттегі нөмір"],["+7 916 123 45 67","РФ мобильді"]],
+ex_url:[["r","http://kaspi-bonus.xyz/login"],["r","http://bit.ly/3xYz-halyk-prize"],["g","https://kaspi.kz"],["g","https://www.egov.kz"]],
+ex_rcpt:[["g","Үлгі: QR бар чек"],["y","Үлгі: QR-сыз чек"],["r","Үлгі: жалған чек"]],
+ex_voice:[["r","Үлгі: алаяқ дауыс (RU, ЖИ синтезі)"]],
+c1:["ЖИ дауыс детекторы: Wav2Vec2-Large-AntiDeepfake (NII, SpeechAntiSpoofingBenchmarks, Hugging Face), CC BY-NC-SA 4.0","Аудио → мәтін: Whisper «base» (faster-whisper)","Фото/видео детекторлары (HF): Ateeqq/ai-vs-human-image-detector, haywoodsloan/ai-image-detector-deploy","Тері: Tesseract OCR (rus+kaz), ZBar/pyzbar (QR), pypdf/pypdfium2, ffmpeg","FastAPI + uvicorn, Hugging Face Spaces","Android: AndroidX, Material Components, ZXing (QR сканер)","Getcontact API (JoJ шлюзі) — қосымшада бар, кілті демода қосылмаған"],
+c2:["Дауыс: нақты адам ба, ЖИ ма — нейросеть (wav2vec2) 4 секундтық терезелермен, қазақ/орыс тілі бойынша бапталған шектермен","Аудиодағы сөзді тану (Whisper) және алаяқтық сөздерін іздеу","Чек мәтінін тану: Tesseract OCR (нейрожелілік LSTM) + бұру/түзету","Фото/видеоны ЖИ жасаған ба деп бағалау (дайын HF модельдері)","Мәтін талдау — нейросеть емес: біздің өз ережелер қозғалтқышы (RU/KZ тіркестері, салмақтар, контекст)"],
+c3:["Android қосымшасы (Kotlin) және FastAPI сервері","SMS/WhatsApp алаяқтық ережелері: RU + KZ тіркестер, салмақтар, контекст тіркесімдері","Нөмір тәуекелі: ҚР нөмірлеу жоспары, шағымдар базасы, бір реттік нөмір белгілері","Сілтеме фишингі: банк домендері, ұқсас домендер, қысқартылған сілтемелер","Детекторды қазақ/орыс сөйлеуінде калибрлеу: 10 модель, 225 жазба, тіл бойынша шектер (кросс-валидация: KZ 92%, RU 93%)","Kaspi чегін тексеру, соның ішінде QR-сыз: OCR деректерін талдау, күн/сома/нөмір тексерісі, қайталану базасы","Қоңырау кезінде үнсіз қорғау: тек нақты қауіпте ескерту","Қазақша интерфейс, «Алаяқ»/«Тексерілген» белгілері","Резервтік сервер және автобайланыс"]},
+ru:{
+nav_sms:"SMS/WhatsApp",nav_num:"Номер",nav_url:"Ссылка",nav_rcpt:"Чек Kaspi",nav_voice:"Голос",nav_who:"Кто что сделал",nav_apk:"APK",
+h1:"Казахский ИИ-помощник против мошенников",
+lead:"Проверьте текст SMS и WhatsApp, номер, ссылку, чек Kaspi и голосовое сообщение (ИИ-голос или живой человек) в одном месте. Попробуйте сами ниже.",
+try:"Попробовать",get_apk:"Скачать APK",check:"Проверить",
+t_sms:"Текст SMS/WhatsApp",s_sms:"Вставьте подозрительное сообщение и нажмите «Проверить» или выберите пример.",
+l_sms:"Текст сообщения",ph_sms:"Вставьте текст сюда…",
+t_num:"Номер",s_num:"Формат номера, база жалоб и признаки одноразового номера.",l_num:"Номер телефона",
+t_url:"Ссылка",s_url:"Сервер не открывает ссылку, а разбирает только сам адрес (безопасно).",l_url:"Ссылка",
+t_rcpt:"Чек Kaspi",s_rcpt:"Загрузите фото, скриншот или PDF чека. Чек без QR тоже читается.",pick_rcpt:"Выбрать фото или PDF",
+t_voice:"Голос",s_voice:"Загрузите голосовое: ИИ сгенерировал голос или говорит живой человек, и есть ли в речи мошеннические фразы.",pick_voice:"Выбрать аудиофайл (ogg, mp3, wav, m4a)",
+voice_note:"Это оценка, а не доказательство. Новейшие ИИ-голоса бывает трудно отличить, а плохая связь иногда похожа на ИИ. Если просят деньги или код, перезвоните человеку сами.",
+v_chk:"Проверяем основной сервер…",v_on:"Голосовой сервер доступен",v_off:"Голосовой сервер сейчас недоступен",
+v_off_msg:"Тяжёлые модели для голоса (wav2vec2, Whisper) работают на основном сервере проекта (отдельный компьютер), он сейчас выключен или нет связи. Остальные проверки (текст, номер, ссылка, чек) полностью работают на этой странице. Голос можно посмотреть в APK-приложении.",
+v_busy:"Голосовой сервер сейчас занят. Попробуйте через минуту.",v_rate:"Слишком много запросов. Повторите через несколько минут.",v_big:"Файл слишком большой (не больше 12 МБ).",
+t_who:"Готовое / ИИ / Наша работа",s_who:"По правилам конкурса показываем отдельно: что взято готовым, что делает ИИ и что сделали мы.",
+c1h:"Дайын (дайын құралдар)",c1r:"Готовое (готовые инструменты)",
+c2h:"ЖИ не істейді",c2r:"Что делает ИИ",
+c3h:"Біздің жұмыс",c3r:"Наша работа",
+who_note:"В анализе текста нет нейросети: это наши собственные правила (фразы с весами). Ключ Getcontact в этой демо-версии не подключён.",
+t_apk:"Скачать приложение",s_apk:"Android-приложение: тихая защита во время звонка, проверка SMS, ссылок, QR, чеков и голоса.",dl:"Скачать APK",
+apk_note:"Для установки разрешите на Android «установку из неизвестных источников». Файл ставится поверх версии 2.5.1.",apk_debug:"Debug-версия (APK, 2.5.2)",
+f_title:"Авторы",f_author:"ученик 11 класса, автор",f_sup:"руководитель",f_co:"соисполнитель",
+f_small:"INNOFEST Qyzylorda 2026 · AI Software · Заң мен тәртіп. Это эвристическая и ИИ-оценка, а не подтверждение банка или правоохранительных органов.",
+running:"Проверка запущена…",stage_up:"Отправляем файл…",stage_an:"Анализ…",stage_ocr:"Распознавание чека…",stage_voice:"Анализ голоса…",
+sec:"с",retry:"Проверить ещё раз",
+e_net:"Не удалось подключиться к серверу. Проверьте интернет и повторите.",e_gen:"Во время проверки произошла ошибка.",e_empty:"Сначала введите текст.",e_file:"Сначала выберите файл.",e_429:"Слишком много запросов. Повторите через минуту.",e_413:"Файл слишком большой.",
+risk:"Риск",low:"низкий",high:"высокий",
+txt_r:"Явные признаки мошенничества!",txt_y:"Подозрительно, будьте осторожны",txt_g:"Признаков мошенничества не найдено",
+txt_r_s:"Не отвечайте, не называйте код, не переходите по ссылке.",txt_y_s:"Есть некоторые признаки. Проверьте отправителя другим способом.",txt_g_s:"По правилам угрозы нет, но оставайтесь внимательны.",
+no_reasons:"Подозрительных фраз не найдено.",
+num_r:"Номер помечен как мошеннический",num_s:"Подозрительный номер: есть жалоба",num_h:"Высокий риск",num_y:"Неизвестный номер, будьте осторожны",num_g:"Риск низкий",
+num_rs:"Положите трубку, не переводите деньги, не называйте код.",num_ys:"Жалоб нет, но номер не подтверждён.",num_ss:"В базе есть жалоба: будьте осторожны, не переводите деньги.",num_gs:"В базе жалоб нет.",
+num_est:"Это оценка по формату номера, базе жалоб и признакам одноразового номера.",
+num_complaints:"Жалоб в базе",num_demo:"демо-база",
+url_r:"Опасная ссылка (признаки фишинга)",url_y:"Подозрительная ссылка",url_g:"Явных признаков опасности нет",url_rs:"Не переходите и не вводите данные.",url_ys:"Внимательно проверьте адрес перед открытием.",url_gs:"Но это не гарантия безопасности.",
+rc_r:"Поддельный или подозрительный чек",rc_y:"Нужна проверка: смотрите поступление в Kaspi",rc_g:"Подозрительных признаков в чеке не найдено",
+rc_rs:"Считайте, что деньги не поступили, проверьте в приложении Kaspi.",rc_ys:"По картинке нельзя подтвердить, что деньги пришли.",rc_gs:"Это эвристика, а не подтверждение банка.",
+rc_noqr:"Чек без QR",rc_fields:"Распознанные данные",
+vc_ai:"Голос, возможно, создан ИИ",vc_real:"Голос похож на настоящий",vc_unsure:"По голосу не уверены",vc_na:"Анализ голоса недоступен",
+vc_conf:"Вероятность ИИ",vc_tr:"Дауыс мәтіні",vc_words:"Найденные мошеннические фразы",vc_lang:"Язык",
+demo_tag:"пример",
+ex_sms:[["r","Құрметті клиент! Kaspi шотыңыз бұғатталды. Қауіпсіздік қызметі: SMS-тағы кодты дереу айтыңыз, әйтпесе ақша жоғалады. Ешкімге айтпаңыз."],["r","Мама, это я, у меня новый номер. Срочно переведи 50 000 тенге на карту, потом всё объясню."],["g","Сәлем! Бүгін кешке сағат 7-де жиналамыз, келе жатқанда нан ала кел."],["g","Здравствуйте! Ваш заказ Wildberries прибыл в пункт выдачи. Срок хранения 5 дней."]],
+ex_num:[["+7 000 000 00 01","есть жалобы (демо-база)"],["+7 000 000 00 10","1 жалоба (демо-база)"],["+7 701 234 56 78","обычный номер"],["+7 916 123 45 67","мобильный РФ"]],
+ex_url:[["r","http://kaspi-bonus.xyz/login"],["r","http://bit.ly/3xYz-halyk-prize"],["g","https://kaspi.kz"],["g","https://www.egov.kz"]],
+ex_rcpt:[["g","Пример: чек с QR"],["y","Пример: чек без QR"],["r","Пример: поддельный чек"]],
+ex_voice:[["r","Пример: голос мошенника (RU, синтез ИИ)"]],
+c1:["Детектор ИИ-голоса: Wav2Vec2-Large-AntiDeepfake (NII, SpeechAntiSpoofingBenchmarks, Hugging Face), CC BY-NC-SA 4.0","Речь в текст: Whisper «base» (faster-whisper)","Детекторы фото/видео (HF): Ateeqq/ai-vs-human-image-detector, haywoodsloan/ai-image-detector-deploy","Tesseract OCR (rus+kaz), ZBar/pyzbar (QR), pypdf/pypdfium2, ffmpeg","FastAPI + uvicorn, Hugging Face Spaces","Android: AndroidX, Material Components, ZXing (сканер QR)","Getcontact API (шлюз JoJ): есть в приложении, ключ в демо не подключён"],
+c2:["Голос: человек или ИИ — нейросеть (wav2vec2) по окнам 4 секунды, пороги подобраны под казахскую и русскую речь","Распознавание речи (Whisper) и поиск мошеннических фраз","Распознавание текста чека: Tesseract OCR (LSTM-нейросеть) + поворот и выравнивание","Оценка «фото/видео сделано ИИ» (готовые модели HF)","Анализ текста — не нейросеть: наш собственный движок правил (фразы RU/KZ, веса, контекст)"],
+c3:["Android-приложение (Kotlin) и сервер на FastAPI","Правила для SMS/WhatsApp: фразы RU + KZ, веса, комбинации контекста","Риск номера: план нумерации РК, база жалоб, признаки одноразового номера","Фишинг в ссылках: домены банков, похожие домены, сокращатели","Калибровка детектора на казахской и русской речи: 10 моделей, 225 записей, пороги по языку (кросс-валидация: KZ 92%, RU 93%)","Проверка чеков Kaspi, в том числе без QR: разбор данных OCR, проверка даты/суммы/номера, база повторов","Тихая защита во время звонка: предупреждение только при реальной угрозе","Интерфейс на казахском, метки «Мошенник»/«Проверенный»","Резервный сервер и автоподключение"]}
+};
+let L=(localStorage.getItem("shield_lang")||"kk"); if(!TX[L])L="kk";
+const t=k=>(TX[L][k]!==undefined?TX[L][k]:TX.kk[k]!==undefined?TX.kk[k]:k);
+function setLang(l){L=l;localStorage.setItem("shield_lang",l);document.documentElement.lang=l;render();}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+function render(){
+  document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
+  document.querySelectorAll("[data-ph]").forEach(e=>{e.placeholder=t(e.dataset.ph)});
+  $("lk").classList.toggle("on",L==="kk");$("lr").classList.toggle("on",L==="ru");
+  chips("smsEx",t("ex_sms").map(([c,x])=>[c,x,()=>{$("smsText").value=x;checkText()}]),true);
+  chips("numEx",t("ex_num").map(([n,d])=>["",n+" · "+d,()=>{$("numIn").value=n;checkNum()}]));
+  chips("urlEx",t("ex_url").map(([c,x])=>[c,x,()=>{$("urlIn").value=x;checkUrl()}]));
+  const rs=["receipt_qr_ok.png","receipt_noqr.png","receipt_fake.png"];
+  chips("rcptEx",t("ex_rcpt").map(([c,x],i)=>[c,x,()=>sampleReceipt(rs[i])]));
+  chips("voiceEx",t("ex_voice").map(([c,x])=>[c,x,()=>sampleVoice()]));
+  fillList("c1");fillList("c2");fillList("c3");
+  if(!$("rcptFile").files.length)$("rcptName").textContent=t("pick_rcpt");
+  if(!$("voiceFile").files.length)$("voiceName").textContent=t("pick_voice");
+  voicePill();
+  document.querySelectorAll(".res").forEach(r=>{if(r._redo)r._redo()});
+}
+function fillList(id){const u=$(id);u.textContent="";t(id).forEach(x=>u.appendChild(el("li",null,x)))}
+function chips(id,items,badge){
+  const box=$(id);box.textContent="";
+  items.forEach(([c,x,fn])=>{const b=el("button","chip");b.type="button";
+    if(c){const s=el("b",c,c==="r"?"✕":c==="y"?"!":"✓");b.appendChild(s)}
+    b.appendChild(document.createTextNode(badge&&x.length>90?x.slice(0,88)+"…":x));b.onclick=fn;box.appendChild(b)});
+}
+function fileChosen(inp,name){const f=$(inp).files[0];const n=$(name);if(f){n.textContent=f.name;n.classList.add("has")}else{n.classList.remove("has");n.textContent=t(inp==="rcptFile"?"pick_rcpt":"pick_voice")}}
+
+/* ---------- запуск проверки: мгновенный статус, секунды, результат / ошибка ---------- */
+async function run(resId,btnId,stages,work,show,retry){
+  const box=$(resId),btn=$(btnId);
+  box._redo=null;
+  if(btn){btn.disabled=true}
+  box.textContent="";
+  const sp=el("div","spin"),ic=el("i"),lab=el("span",null,t("running")),sc=el("small",null,"0 "+t("sec"));
+  sp.append(ic,lab,sc);box.appendChild(sp);
+  const t0=Date.now();let si=0;
+  const tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);sc.textContent=s+" "+t("sec");
+    if(stages.length&&s>=2){const k=Math.min(stages.length-1,Math.floor((s-2)/3));lab.textContent=t(stages[k])}},500);
+  try{
+    const data=await work();
+    clearInterval(tick);box.textContent="";
+    const draw=()=>{box.textContent="";show(box,data)};draw();box._redo=draw;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }catch(e){
+    clearInterval(tick);box.textContent="";
+    const m=e&&e.status===429?t("e_429"):e&&e.status===413?t("e_413"):e&&e.net?t("e_net"):(e&&e.msg)||t("e_gen");
+    const d=el("div","err");d.appendChild(el("div",null,m));
+    const b=el("button","btn sec",t("retry"));b.type="button";b.onclick=retry;d.appendChild(b);box.appendChild(d);
+  }finally{if(btn)btn.disabled=false}
+}
+async function api(path,opt){
+  let r;
+  try{r=await fetch(path,opt)}catch(x){throw {net:true}}
+  if(!r.ok){let m="";try{const j=await r.json();m=j.detail||""}catch(_){}throw {status:r.status,msg:(typeof m==="string"&&m&&r.status<500&&r.status!==429&&r.status!==413)?m:""}}
+  return r.json();
+}
+const postJSON=(p,b)=>api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+
+/* ---------- карточка вердикта ---------- */
+function verdict(box,{level,title,sub,score,reasons,notes,extra}){
+  const v=el("div","verdict "+level);
+  const h=el("div","vh"),ic=el("div","vi",level==="red"?"✕":level==="yellow"?"!":"✓");
+  const tb=el("div");tb.appendChild(el("div","vt",title));if(sub)tb.appendChild(el("div","vs",sub));
+  h.append(ic,tb);v.appendChild(h);
+  if(typeof score==="number"){
+    const m=el("div","meter"),f=el("div");f.style.width=Math.max(4,Math.min(100,score))+"%";m.appendChild(f);v.appendChild(m);
+    const ml=el("div","mlab");ml.append(el("span",null,t("risk")+": "+score+"/100"),el("span",null,score>=60?t("high"):score<=25?t("low"):""));v.appendChild(ml);
+  }
+  if(extra)v.appendChild(extra);
+  if(reasons&&reasons.length){const ul=el("ul","rs");reasons.forEach(r=>{const li=el("li",r.s||"",r.t||r);ul.appendChild(li)});v.appendChild(ul)}
+  (notes||[]).forEach(n=>v.appendChild(el("div","note",n)));
+  box.appendChild(v);
+}
+const lvl=l=>l==="red"||l==="yellow"||l==="green"?l:"yellow";
+const pick=(o,k)=>(L==="kk"?(o[k+"_kk"]||o[k]):(o[k+"_ru"]||o[k]));
+
+/* ---------- 1. текст ---------- */
+function checkText(){
+  const s=$("smsText").value.trim();
+  if(!s){const b=$("smsRes");b.textContent="";b.appendChild(el("div","err",t("e_empty")));$("smsText").focus();return}
+  run("smsRes","smsBtn",["stage_an"],()=>postJSON("/check-text",{text:s,lang:L}),(box,d)=>{
+    const lv=lvl(d.level),rs=(L==="kk"?d.reasons_kk:d.reasons_ru)||d.reasons||[];
+    verdict(box,{level:lv,title:t("txt_"+lv[0]),sub:t("txt_"+lv[0]+"_s"),score:d.risk,
+      reasons:rs.length?rs.map(x=>({t:x,s:lv==="green"?"g":lv[0]})):[{t:t("no_reasons"),s:"g"}]});
+  },checkText);
+}
+/* ---------- 2. номер ---------- */
+function checkNum(){
+  const p=$("numIn").value.trim();
+  if(!p){const b=$("numRes");b.textContent="";b.appendChild(el("div","err",t("e_empty")));$("numIn").focus();return}
+  run("numRes","numBtn",["stage_an"],()=>api("/check-number?phone="+encodeURIComponent(p)),(box,d)=>{
+    const sc=(d.risk&&d.risk.score)||0;
+    let lv,key;
+    if(d.is_spam||d.level==="red"){lv="red";key="num_r"}
+    else if(d.reports>0){lv="yellow";key="num_s"}
+    else if(sc>=70){lv="red";key="num_h"}
+    else if(sc<=20&&!(d.reports>0)){lv="green";key="num_g"}
+    else{lv="yellow";key="num_y"}
+    const rsn=[];
+    rsn.push({t:t("num_complaints")+": "+(d.reports||0)+(String(d.phone||"").startsWith("+70000000")?" ("+t("num_demo")+")":""),s:d.reports>0?(d.is_spam?"r":"y"):"g"});
+    ((L==="kk"?d.risk&&d.risk.reasons_kk:d.risk&&d.risk.reasons_ru)||[]).forEach(x=>{if(!/жалоб|шағым/i.test(x))rsn.push({t:x,s:""})});
+    if(d.disposable&&d.disposable.is_disposable)((L==="kk"?d.disposable.reasons_kk:d.disposable.reasons)||[]).forEach(x=>rsn.push({t:x,s:"y"}));
+    const tt=t(key);
+    verdict(box,{level:lv,title:tt+(d.phone?" · "+d.phone:""),sub:t(key==="num_r"||key==="num_h"?"num_rs":key==="num_s"?"num_ss":lv==="green"?"num_gs":"num_ys"),score:sc,reasons:rsn,notes:[t("num_est")]});
+  },checkNum);
+}
+/* ---------- 3. ссылка ---------- */
+function checkUrl(){
+  const u=$("urlIn").value.trim();
+  if(!u){const b=$("urlRes");b.textContent="";b.appendChild(el("div","err",t("e_empty")));$("urlIn").focus();return}
+  run("urlRes","urlBtn",["stage_an"],()=>postJSON("/check-url",{url:u,lang:L}),(box,d)=>{
+    const lv=lvl(d.level),rs=(L==="kk"?d.reasons_kk:d.reasons_ru)||d.reasons||[];
+    verdict(box,{level:lv,title:t("url_"+lv[0])+(d.host?" · "+d.host:""),sub:t("url_"+lv[0]+"s"),score:d.risk,
+      reasons:rs.map(x=>({t:x,s:lv==="green"?"g":lv[0]}))});
+  },checkUrl);
+}
+/* ---------- 4. чек ---------- */
+async function sampleBlob(name){const r=await fetch("/demo/sample/"+name);if(!r.ok)throw {net:true};return r.blob()}
+function checkRcpt(blob,name){
+  const f=(blob instanceof Blob)?blob:$("rcptFile").files[0];
+  if(!f){const b=$("rcptRes");b.textContent="";b.appendChild(el("div","err",t("e_file")));return}
+  const fname=name||f.name||"receipt";
+  run("rcptRes","rcptBtn",["stage_up","stage_ocr","stage_an"],()=>{
+    const fd=new FormData();fd.append("file",f,fname);fd.append("lang",L);
+    return api("/check-receipt",{method:"POST",body:fd});
+  },(box,d)=>{
+    const lv=lvl(d.level);
+    const fs=(d.findings||[]).map(x=>({t:(L==="kk"?x.text_kk:x.text_ru)||x.text,s:x.status==="green"?"g":x.status==="red"?"r":"y"}));
+    const dis=(L==="kk"?d.reasons_kk:d.reasons_ru)||[];
+    let title=t("rc_"+lv[0]);
+    if(d.no_qr&&lv==="yellow")title=t("rc_y");
+    const sub=(d.no_qr?t("rc_noqr")+". ":"")+t("rc_"+lv[0]+"s");
+    verdict(box,{level:lv,title,sub,score:d.risk,reasons:fs,notes:[dis.length?dis[dis.length-1]:""].filter(Boolean)});
+  },()=>checkRcpt(blob,name));
+}
+async function sampleReceipt(n){
+  try{const b=await sampleBlob(n);$("rcptName").textContent=n;$("rcptName").classList.add("has");$("rcptFile").value="";checkRcpt(b,n)}catch(e){const r=$("rcptRes");r.textContent="";r.appendChild(el("div","err",t("e_net")))}
+}
+/* ---------- 5. голос ---------- */
+let vAvail=null;
+async function voicePill(){
+  const p=$("vPill");p.className="pill "+(vAvail===null?"chk":vAvail?"on":"off");
+  p.textContent=vAvail===null?t("v_chk"):vAvail?t("v_on"):t("v_off");
+}
+async function pollVoice(){
+  try{const r=await fetch("/demo/voice-status");const j=await r.json();vAvail=!!j.available}catch(e){vAvail=false}
+  voicePill();
+}
+function voiceNA(box,why){
+  const m=why==="busy"||why==="main_busy"?t("v_busy"):why==="rate"?t("v_rate"):why==="too_big"?t("v_big"):t("v_off_msg");
+  const d=el("div","err");d.appendChild(el("div",null,m));
+  const b=el("button","btn sec",t("retry"));b.type="button";b.onclick=()=>{pollVoice();checkVoice(window._vBlob,window._vName)};d.appendChild(b);box.appendChild(d);
+}
+function checkVoice(blob,name){
+  const f=(blob instanceof Blob)?blob:$("voiceFile").files[0];
+  if(!f){const b=$("voiceRes");b.textContent="";b.appendChild(el("div","err",t("e_file")));return}
+  window._vBlob=f;window._vName=name||f.name;
+  run("voiceRes","voiceBtn",["stage_up","stage_voice","stage_an"],()=>{
+    const fd=new FormData();fd.append("file",f,name||f.name||"voice.ogg");fd.append("lang",L);
+    return api("/demo/voice",{method:"POST",body:fd}).catch(e=>{if(e&&e.status===429)return {available:false,why:"rate"};if(e&&e.status===413)return {available:false,why:"too_big"};throw e});
+  },(box,d)=>{
+    if(!d.available){vAvail=false;voicePill();voiceNA(box,d.why);return}
+    vAvail=true;voicePill();
+    const va=d.voice_auth||{};const lv=lvl(d.level);
+    let title,vlv=lv;
+    if(va.label==="ai"){title=t("vc_ai");vlv="red"}else if(va.label==="real"){title=t("vc_real");vlv=(lv==="red"?"red":"green")}
+    else if(va.label==="unsure"){title=t("vc_unsure");vlv=lv==="red"?"red":"yellow"}else{title=t("vc_na")}
+    if(d.level==="red"&&va.label!=="ai"){title=(L==="kk"?"Сөйлеуде алаяқтық белгілері бар":"В речи есть признаки мошенничества")}
+    const rs=[];
+    if(typeof va.ai_percent==="number")rs.push({t:t("vc_conf")+": "+va.ai_percent+"%"+(va.language?" · "+t("vc_lang")+": "+String(va.language).toUpperCase():""),s:va.label==="ai"?"r":va.label==="real"?"g":"y"});
+    ((L==="kk"?d.reasons_kk:d.reasons_ru)||d.reasons||[]).forEach(x=>rs.push({t:x,s:d.level==="red"?"r":"y"}));
+    const ex=document.createDocumentFragment();
+    if(d.transcript){const tr=el("div","tr");tr.append(el("b",null,t("vc_tr")+": "),document.createTextNode(d.transcript));ex.appendChild(tr)}
+    const wrap=el("div");wrap.appendChild(ex);
+    verdict(box,{level:vlv,title,sub:L==="kk"?va.label_kk:va.label_ru,score:typeof d.voice_fake_score==="number"?d.voice_fake_score:undefined,
+      reasons:rs,extra:wrap,notes:[(L==="kk"?va.disclaimer_kk:va.disclaimer_ru)||t("voice_note")]});
+  },()=>checkVoice(window._vBlob,window._vName));
+}
+async function sampleVoice(){
+  try{const b=await sampleBlob("voice_scam_ru.wav");$("voiceName").textContent="voice_scam_ru.wav";$("voiceName").classList.add("has");$("voiceFile").value="";checkVoice(b,"voice_scam_ru.wav")}catch(e){const r=$("voiceRes");r.textContent="";r.appendChild(el("div","err",t("e_net")))}
+}
+/* ---------- APK ---------- */
+fetch("/demo/info").then(r=>r.json()).then(j=>{if(j.apk)$("apkBtn").href=j.apk;if(j.apk_debug)$("apkDBtn").href=j.apk_debug;if(j.version)$("apkVer").textContent="Shield KZ "+j.version;if(j.apk_sha256)$("apkSha").textContent=j.apk_sha256;if(j.apk_debug_sha256)$("apkDSha").textContent=j.apk_debug_sha256;if(j.apk_debug_size)$("apkDSize").textContent=(j.apk_debug_size/1048576).toFixed(1)+" MB";if(j.apk_size)$("apkSize").textContent=(j.apk_size/1048576).toFixed(1)+" MB"}).catch(()=>{});
+document.documentElement.lang=L;render();pollVoice();setInterval(pollVoice,60000);
+</script>
+</body>
+</html>

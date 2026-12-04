@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:name=".ShieldApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Shield"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <!-- 2.5.7: в onnxruntime-android 1.32 есть телеметрия Microsoft (ContentProvider запускается сам при старте
+             приложения и может слать данные в сеть). Для приложения о приватности это недопустимо — вырезаем целиком. -->
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
+            tools:node="remove" />
+
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- «Поделиться» ссылкой/текстом из любого приложения -> проверка -->
+        <activity android:name=".LinkCheckActivity" android:exported="true" android:label="@string/share_label">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".AlertActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true" />
+        <activity android:name=".PostCallActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Shield.Transparent"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true" />
+        <activity android:name=".TextCheckActivity" android:exported="false" />
+        <activity android:name=".FamilyActivity" android:exported="false" />
+        <activity android:name=".DropsActivity" android:exported="false" />
+        <activity android:name=".AdviceActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".BlacklistActivity" android:exported="false" />
+        <activity android:name=".CallHistoryActivity" android:exported="false" />
+        <activity android:name=".CallDetailActivity" android:exported="false" />
+        <activity android:name=".ReceiptCheckActivity" android:exported="true" android:launchMode="singleTop"
+            android:label="@string/share_receipt_label">
+            <!-- «Поделиться» / «Открыть» фото или PDF чека из Kaspi и других приложений -->
+            <intent-filter android:label="@string/share_receipt_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter android:label="@string/share_receipt_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2.4.6: «Проверить фото/видео» — также «Поделиться» фото/видео из WhatsApp, Telegram, галереи -->
+        <activity android:name=".MediaCheckActivity" android:exported="true" android:launchMode="singleTop"
+            android:label="@string/share_media_label">
+            <intent-filter android:label="@string/share_media_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity>
+        <!-- 2.4.6: «Голосовое сообщение» — «Поделиться» голосовым из WhatsApp (.opus) / Telegram (.oga) -->
+        <activity android:name=".VoiceNoteActivity" android:exported="true" android:launchMode="singleTop"
+            android:label="@string/share_voice_label">
+            <intent-filter android:label="@string/share_voice_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/ogg" />
+                <data android:mimeType="video/ogg" />
+            </intent-filter>
+            <intent-filter android:label="@string/share_voice_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/ogg" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".PhoneSetupActivity" android:exported="false" />
+        <activity android:name=".VoiceGuardActivity" android:exported="false" android:launchMode="singleTop" />
+        <!-- 2.5.0: полноэкранное красное предупреждение «ИИ-голос» (из уведомления с full-screen intent) -->
+        <activity android:name=".VoiceWarnActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="screenOrientation" />
+
+        <service
+            android:name=".ShieldScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".CallMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- 2.5.0: проверка голоса во время звонка WhatsApp и др. Только по кнопке и с согласием; микрофон + видимое уведомление -->
+        <service
+            android:name=".VoipVoiceGuardService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <receiver android:name=".PhoneStateReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".MonitorStopReceiver" android:exported="false" />
+        <receiver android:name=".LabelActionReceiver" android:exported="false" />
+    </application>
+</manifest>

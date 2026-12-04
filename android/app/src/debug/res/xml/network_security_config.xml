@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ТОЛЬКО debug-сборка (демо INNOFEST): http нужен для сервера на ноутбуке в той же Wi-Fi
+     (например http://192.168.1.5:8000). XML не умеет диапазоны IP, поэтому здесь cleartext разрешён,
+     а приложение само не даёт вписать http-адрес не из локальной сети (ServerUrl.isPrivateHost).
+     Release-сборка использует src/main/res/xml/network_security_config.xml — только https. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

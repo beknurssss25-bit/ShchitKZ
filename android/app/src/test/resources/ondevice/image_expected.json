@@ -1,0 +1,53 @@
+[
+ {
+  "file": "i0.jpg",
+  "src": "ai_c2pa_portrait.jpg",
+  "w": 864,
+  "h": 1152,
+  "p": 0.9998201727867126,
+  "tensor": "i0.tensor"
+ },
+ {
+  "file": "i1.jpg",
+  "src": "ai_nometa_cafe.jpg",
+  "w": 1024,
+  "h": 768,
+  "p": 0.9999842643737793
+ },
+ {
+  "file": "i2.jpg",
+  "src": "ai_nometa_elderly.jpg",
+  "w": 1024,
+  "h": 1024,
+  "p": 0.9997962117195129
+ },
+ {
+  "file": "i3.jpg",
+  "src": "real_photo_almaty.jpg",
+  "w": 1024,
+  "h": 768,
+  "p": 0.00022585263650398701
+ },
+ {
+  "file": "i4.jpg",
+  "src": "real_photo_oxford.jpg",
+  "w": 1024,
+  "h": 761,
+  "p": 0.00022298030671663582
+ },
+ {
+  "file": "i5.jpg",
+  "src": "ai_002.jpg",
+  "w": 32,
+  "h": 32,
+  "p": 0.9976598024368286
+ },
+ {
+  "file": "i6.jpg",
+  "src": "real_010.jpg",
+  "w": 32,
+  "h": 32,
+  "p": 0.9990369081497192,
+  "tensor": "i6.tensor"
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "generated": "2026-12-04 20:57 (Asia/Almaty)",
+ "threshold": 3,
+ "note": "Снимок базы жалоб сервера ShieldKZ: только номера с числом жалоб не ниже порога спама, без данных жалобщиков.",
+ "numbers": {
+  "+70000000001": {
+   "reports": 7,
+   "categories": [
+    "bank_security",
+    "user_block"
+   ]
+  },
+  "+70000000002": {
+   "reports": 5,
+   "categories": [
+    "bank_security"
+   ]
+  },
+  "+70000000003": {
+   "reports": 5,
+   "categories": [
+    "bank_security"
+   ]
+  }
+ }
+}

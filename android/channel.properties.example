@@ -1,0 +1,8 @@
+# Скопируйте в android/channel.properties (файл в .gitignore, не публикуйте его).
+# topic  — длинное случайное имя канала ntfy.sh, например: skz-<32 hex>
+# pubkey — публичный ключ ECDSA P-256 (X.509 SubjectPublicKeyInfo, DER, base64).
+#          Приватный ключ хранится только на компьютере с сервером и подписывает адрес туннеля
+#          (tunnel/addr_publisher.py, путь по умолчанию /home/box/.secrets/shield_ntfy_ec.pem).
+# Без этого файла приложение собирается, но автоадрес сервера выключен.
+topic=
+pubkey=

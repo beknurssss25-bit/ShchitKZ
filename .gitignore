@@ -1,0 +1,63 @@
+# Сборки Android
+android/.gradle/
+android/build/
+android/app/build/
+**/.gradle/
+**/build/
+*.apk
+*.aab
+*.ap_
+
+# Локальные пути SDK и подпись релиза
+android/local.properties
+android/channel.properties
+android/keystore.properties
+**/keystore.properties
+**/shield_release.properties
+**/*signing*.properties
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+.env
+.env.*
+**/hf_token
+**/vt_api_key
+**/.secrets/
+.secrets/
+
+# Веса моделей — скачиваются / экспортируются отдельно (см. README)
+*.onnx
+*.ort
+*.safetensors
+*.pt
+*.pth
+android/app/src/main/assets/models/*.onnx
+android/app/src/main/assets/models/*.ort
+# Локальный Maven-кэш onnxruntime для офлайн-сборки (AAR/JAR больше 50 МБ)
+android/localrepo/**/*.aar
+android/localrepo/**/*.jar
+
+# Python и данные сервера
+**/__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.db
+server/data/
+
+# Логи и IDE
+logs/
+*.log
+.idea/
+*.iml
+.DS_Store
+
+# Личные чеки, не входящие в репозиторий
+**/receipt_original.pdf
+**/receipt_original.png
+**/receipt_original.jpg
+**/receipt_original.jpeg
+**/receipt_original_photo*.jpg
+**/receipt_original_photo*.jpeg

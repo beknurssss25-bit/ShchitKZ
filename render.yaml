@@ -1,0 +1,19 @@
+# Render.com Blueprint. Бесплатный план = 512 МБ ОЗУ: ИИ-модели (torch + whisper) туда НЕ помещаются,
+# поэтому здесь «лёгкий» режим: номера, ссылки, тексты работают; /analyze-audio — без ИИ (честно пишет об этом).
+# Полная версия с ИИ — на Hugging Face Spaces (16 ГБ ОЗУ бесплатно).
+services:
+  - type: web
+    name: shield-kz
+    runtime: docker
+    plan: free
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DISABLE_MODELS
+        value: "1"
+      - key: WARMUP
+        value: "0"
+      - key: SPAM_THRESHOLD
+        value: "3"

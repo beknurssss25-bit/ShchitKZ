@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Светлая тема. Палитра сдержанная: глубокий синий + нейтральные серые; красный/янтарный/зелёный — ТОЛЬКО для уровней риска. -->
+<resources>
+    <color name="navy">#0F2A52</color>
+    <color name="sh_bg">#F3F5F9</color>
+    <color name="sh_surface">#FFFFFF</color>
+    <color name="sh_surface_var">#E9EDF4</color>
+    <color name="sh_stroke">#D8DEE9</color>
+    <color name="sh_ink">#0E1A2E</color>
+    <color name="sh_muted">#56657D</color>
+    <color name="sh_primary">#0F2A52</color>
+    <color name="sh_on_primary">#FFFFFF</color>
+    <color name="sh_primary_soft">#DCE6F7</color>
+    <color name="risk_red">#B3261E</color>
+    <color name="risk_amber">#9A5B00</color>
+    <color name="risk_green">#1B6E43</color>
+    <color name="risk_unknown">#4A5568</color>
+    <color name="risk_red_soft">#FBE4E2</color>
+    <color name="risk_amber_soft">#FCEBCB</color>
+    <color name="risk_green_soft">#DDF1E6</color>
+    <color name="ic_background">#0F2A52</color>
+</resources>
