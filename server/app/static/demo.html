@@ -109,7 +109,7 @@ footer .sm{font-size:12px;opacity:.7;margin-top:10px}
     <div class="lang" role="group" aria-label="Language"><button id="lk" class="on" onclick="setLang('kk')">ҚАЗ</button><button id="lr" onclick="setLang('ru')">РУС</button></div>
   </div>
   <nav class="nav">
-    <a href="#sms" data-i="nav_sms"></a><a href="#num" data-i="nav_num"></a><a href="#url" data-i="nav_url"></a><a href="#rcpt" data-i="nav_rcpt"></a><a href="#voice" data-i="nav_voice"></a><a href="#who" data-i="nav_who"></a><a href="#apk" data-i="nav_apk"></a>
+    <a href="#sms" data-i="nav_sms"></a><a href="#num" data-i="nav_num"></a><a href="#url" data-i="nav_url"></a><a href="#rcpt" data-i="nav_rcpt"></a><a href="#voice" data-i="nav_voice"></a><a href="#apk" data-i="nav_apk"></a>
   </nav>
 </header>
 
@@ -177,26 +177,14 @@ footer .sm{font-size:12px;opacity:.7;margin-top:10px}
   <p class="note" data-i="voice_note"></p>
 </section>
 
-<!-- WHO -->
-<section class="card" id="who">
-  <h2><span class="ic">🧩</span><span data-i="t_who"></span></h2>
-  <p class="sub" data-i="s_who"></p>
-  <div class="three">
-    <div class="col c1"><h3 data-i="c1h"></h3><p class="ru" data-i="c1r"></p><ul id="c1"></ul></div>
-    <div class="col c2"><h3 data-i="c2h"></h3><p class="ru" data-i="c2r"></p><ul id="c2"></ul></div>
-    <div class="col c3"><h3 data-i="c3h"></h3><p class="ru" data-i="c3r"></p><ul id="c3"></ul></div>
-  </div>
-  <p class="note" data-i="who_note"></p>
-</section>
-
 <!-- APK -->
 <section class="card" id="apk">
   <h2><span class="ic">📱</span><span data-i="t_apk"></span></h2>
   <p class="sub" data-i="s_apk"></p>
   <div class="apk">
-    <div class="meta"><b id="apkVer">Shield KZ 2.5.7 (полная, офлайн)</b> <span class="small">· Android · <span id="apkSize">583 MB</span></span>
+    <div class="meta"><b id="apkVer">Shield KZ 2.5.8 (полная, офлайн)</b> <span class="small">· Android · <span id="apkSize">583 MB</span></span>
       <div class="hash">SHA-256: <span id="apkSha">…</span></div></div>
-    <a class="btn" id="apkBtn" href="/download/ShieldKZ-2.5.7-full.apk" download data-i="dl"></a>
+    <a class="btn" id="apkBtn" href="/download/ShieldKZ-2.5.8-full.apk" download data-i="dl"></a>
   </div>
   <p class="note" data-i="apk_note"></p>
   <p class="note"><a id="apkDBtn" href="/download/ShieldKZ-2.5.6-debug.apk" download style="color:var(--pri2)" data-i="apk_debug"></a> <span class="small">· <span id="apkDSize">6.3 MB</span></span>
@@ -335,13 +323,12 @@ function render(){
   const rs=["receipt_qr_ok.png","receipt_noqr.png","receipt_fake.png"];
   chips("rcptEx",t("ex_rcpt").map(([c,x],i)=>[c,x,()=>sampleReceipt(rs[i])]));
   chips("voiceEx",t("ex_voice").map(([c,x])=>[c,x,()=>sampleVoice()]));
-  fillList("c1");fillList("c2");fillList("c3");
   if(!$("rcptFile").files.length)$("rcptName").textContent=t("pick_rcpt");
   if(!$("voiceFile").files.length)$("voiceName").textContent=t("pick_voice");
   voicePill();
   document.querySelectorAll(".res").forEach(r=>{if(r._redo)r._redo()});
 }
-function fillList(id){const u=$(id);u.textContent="";t(id).forEach(x=>u.appendChild(el("li",null,x)))}
+function fillList(id){const u=$(id);if(!u)return;u.textContent="";t(id).forEach(x=>u.appendChild(el("li",null,x)))}
 function chips(id,items,badge){
   const box=$(id);box.textContent="";
   items.forEach(([c,x,fn])=>{const b=el("button","chip");b.type="button";
