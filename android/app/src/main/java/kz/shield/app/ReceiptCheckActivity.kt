@@ -326,6 +326,11 @@ class ReceiptCheckActivity : AppCompatActivity() {
         if (!url && j.optBoolean("no_qr") && j.optString("level") != "red")
             resultBox.addView(Ui.callout(this, "yellow", R.drawable.ic_receipt,
                 S.t(if (j.optBoolean("clean_noqr")) "rfile_noqr_hint" else "rc_noqr_title"), true))
+        // 2.5.8: метка банка из ответа сервера (Kaspi / Halyk — частичный разбор); нет поля или неизвестный банк — без метки
+        if (!url) when (ReceiptBank.of(j)) {
+            "halyk" -> resultBox.addView(Ui.callout(this, "yellow", R.drawable.ic_receipt, S.t("rc_bank_halyk"), true))
+            "kaspi" -> resultBox.addView(Ui.caption(this, S.t("rc_bank_kaspi")).apply { setPadding(Ui.dp(this@ReceiptCheckActivity, 4), Ui.dp(this@ReceiptCheckActivity, 6), 0, 0) })
+        }
         val hasFields = fieldsObj != null && listOf("amount_raw", "date_raw", "receipt_number", "recipient", "merchant", "sender")
             .any { k -> fieldsObj.optString(k).isNotEmpty() && fieldsObj.optString(k) != "null" }
         if (url || hasFields) fieldsCard(j)
@@ -353,7 +358,8 @@ class ReceiptCheckActivity : AppCompatActivity() {
             resultBox.addView(card)
         }
         val official = j.optString("official_url")
-        if (official.isNotEmpty() && official != "null" && LocalAnalyzer.isOfficialKaspi(official)) {
+        // 2.5.8: официальная ссылка — Kaspi или Halyk/Homebank (как на сервере); прочие адреса кнопку не получают
+        if (official.isNotEmpty() && official != "null" && ReceiptBank.isOfficialUrl(official)) {
             resultBox.addView(Ui.button(this, S.t("receipt_open"), Ui.BLUE, R.drawable.ic_link) {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(official)))
             })

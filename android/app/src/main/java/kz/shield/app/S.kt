@@ -352,6 +352,8 @@ object S {
         "rc_saved" to "Сохранено: История → Чеки",
         "rc_saved_at" to "Проверено: %s · %s",
         "rc_data" to "Данные чека",
+        // 2.5.8: метка банка из ответа сервера (bank = kaspi | halyk)
+        "rc_bank_kaspi" to "Банк: Kaspi", "rc_bank_halyk" to "Банк: Halyk (Народный) — разбор частичный, сверьте сумму, дату и номер в приложении банка",
         "rc_findings" to "Что проверено",
         "rc_f_site" to "Сайт",
         "rc_f_amount" to "Сумма",
@@ -800,6 +802,7 @@ object S {
         "rc_saved" to "Сақталды: Тарих → Чектер",
         "rc_saved_at" to "Тексерілді: %s · %s",
         "rc_data" to "Чек деректері",
+        "rc_bank_kaspi" to "Банк: Kaspi", "rc_bank_halyk" to "Банк: Halyk (Халық) — ішінара оқылды, соманы, күнді және нөмірді банк қолданбасынан тексеріңіз",
         "rc_findings" to "Не тексерілді",
         "rc_f_site" to "Сайт",
         "rc_f_amount" to "Сома",
