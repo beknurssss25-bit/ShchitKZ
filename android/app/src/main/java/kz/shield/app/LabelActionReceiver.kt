@@ -18,7 +18,7 @@ class LabelActionReceiver : BroadcastReceiver() {
                 Ui.bg({ Api.report(c, n) }) { }
             }
             try { NotificationManagerCompat.from(c).cancel(Notifier.ID_ALERT) } catch (_: Throwable) { }
-            Toast.makeText(c, S.t(if (label == Label.SCAM) "lbl_set_scam" else "lbl_set_trusted"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(c, S.t(if (label == Label.SCAM) "lbl_set_blocked" else "lbl_set_trusted"), Toast.LENGTH_SHORT).show()
         } catch (t: Throwable) {
             try { CallHistory.handled(c, "LabelAction", t) } catch (_: Throwable) { }
         }

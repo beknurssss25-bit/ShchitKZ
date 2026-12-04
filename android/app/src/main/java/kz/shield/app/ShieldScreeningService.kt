@@ -15,10 +15,12 @@ import android.os.Build
 class ShieldScreeningService : CallScreeningService() {
 
     companion object {
-        /** Сброс звонка: только красный; «Проверенный» не сбрасывается НИКОГДА, даже если сервер сказал red.
-         *  Пометка «Мошенник, три раза за сутки» сюда не входит и звонок не отклоняет. */
+        /** Сброс звонка: ТОЛЬКО номера, которые пользователь сам заблокировал (кнопка «Заблокировать» / чёрный список).
+         *  «Проверенный» не сбрасывается НИКОГДА. База жалоб, снимок и ответ сервера звонок не отклоняют — только метка.
+         *  2.5.8: флаг autoBlock больше не влияет (параметр оставлен для совместимости вызовов). */
+        @Suppress("UNUSED_PARAMETER")
         fun shouldBlock(v: NumberCheck.Verdict, autoBlock: Boolean): Boolean =
-            v.level == "red" && !v.trusted && (v.blacklisted || autoBlock)
+            v.level == "red" && !v.trusted && v.blacklisted
 
         /** Направление из Call.Details (API 29+). Исходящие в эту службу почти не приходят. */
         fun directionOf(details: Call.Details): String {

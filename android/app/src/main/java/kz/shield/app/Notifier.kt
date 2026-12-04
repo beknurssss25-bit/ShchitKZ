@@ -55,8 +55,11 @@ object Notifier {
             .setTimeoutAfter(10 * 60 * 1000)
             .addAction(0, S.t("check_call"), pi)
         // Кнопки меток прямо в уведомлении: на Android 14 полноэкранное окно может не показаться, а метка нужна сразу.
+        // 2.5.8: метка «Мошенник» / «Проверенный» / «Неизвестный номер» и кнопка «Заблокировать» (номер — в чёрный список приложения;
+        // сбрасываются только такие номера и только при следующих звонках)
+        b.setSubText(callTag(c, number, level))
         if (number.isNotEmpty() && Labels.get(c, number) == Label.NONE) {
-            b.addAction(0, S.t("lbl_scam"), labelPi(c, number, Label.SCAM))
+            b.addAction(0, S.t("block_btn"), labelPi(c, number, Label.SCAM))
             b.addAction(0, S.t("lbl_trusted"), labelPi(c, number, Label.TRUSTED))
         }
         if (level == "red" || level == "yellow") b.setFullScreenIntent(pi, true).setVibrate(VIBRATION)
@@ -140,8 +143,11 @@ object Notifier {
             .setShowWhen(false)
             .setTimeoutAfter(10 * 60 * 1000)
             .addAction(0, S.t("check_call"), pi)
+        // 2.5.8: метка «Мошенник» / «Проверенный» / «Неизвестный номер» и кнопка «Заблокировать» (номер — в чёрный список приложения;
+        // сбрасываются только такие номера и только при следующих звонках)
+        b.setSubText(callTag(c, number, view.level))
         if (number.isNotEmpty() && Labels.get(c, number) == Label.NONE) {
-            b.addAction(0, S.t("lbl_scam"), labelPi(c, number, Label.SCAM))
+            b.addAction(0, S.t("block_btn"), labelPi(c, number, Label.SCAM))
             b.addAction(0, S.t("lbl_trusted"), labelPi(c, number, Label.TRUSTED))
         }
         if (view.fullScreen) b.setFullScreenIntent(pi, true)
@@ -154,6 +160,15 @@ object Notifier {
             phase = if (level == "unknown") NumberCheckUi.Phase.FAILED else NumberCheckUi.Phase.RESULT,
             title = title, subtitle = "", reasons = reasons, level = level, fullScreen = fullScreen, vibrate = fullScreen,
         ))
+    }
+
+    /** 2.5.8: короткая метка номера для уведомления о звонке. */
+    fun callTag(c: Context, number: String, level: String): String = when {
+        number.isNotEmpty() && Labels.get(c, number) == Label.SCAM -> S.t("lbl_scam")
+        number.isNotEmpty() && Labels.get(c, number) == Label.TRUSTED -> S.t("lbl_trusted")
+        level == "red" -> S.t("lbl_scam")
+        level == "green" || level == "saved" || level == "contact" -> S.t("lbl_trusted")
+        else -> S.t("call_tag_unknown")
     }
 
     /** PendingIntent на LabelActionReceiver. Уникальный data-Uri, чтобы два действия не затирали друг друга. */

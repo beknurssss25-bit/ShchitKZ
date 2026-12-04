@@ -107,7 +107,8 @@ class LabelsTest {
 
     @Test fun trustedIsNeverAutoBlockedEvenIfRed() {
         val red = NumberCheck.Verdict("red", arrayListOf("x"), false)
-        assertTrue(ShieldScreeningService.shouldBlock(red, true))
+        // 2.5.8: без метки пользователя звонок не сбрасывается даже при autoBlock
+        assertFalse(ShieldScreeningService.shouldBlock(red, true))
         assertFalse(ShieldScreeningService.shouldBlock(red, false))
         assertTrue(ShieldScreeningService.shouldBlock(NumberCheck.Verdict("red", arrayListOf("x"), true), false))
         assertFalse(ShieldScreeningService.shouldBlock(NumberCheck.Verdict("red", arrayListOf("x"), false, trusted = true), true))

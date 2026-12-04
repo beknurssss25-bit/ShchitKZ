@@ -108,7 +108,8 @@ class SettingsActivity : AppCompatActivity() {
             text = S.t("auto_block"); textSize = 15f; setTextColor(Ui.INK); isChecked = Prefs.autoBlock(this@SettingsActivity)
             setOnCheckedChangeListener { _: CompoundButton, v: Boolean -> Prefs.setAutoBlock(this@SettingsActivity, v) }
         }
-        col.addView(Ui.card(this, Ui.SURFACE).apply { addView(sw) })
+        // 2.5.8: автосброс по базе спама убран — сбрасываются только номера, заблокированные пользователем
+        if (false) col.addView(Ui.card(this, Ui.SURFACE).apply { addView(sw) })
         val vg = MaterialSwitch(this).apply {
             text = S.t("vg_setting"); textSize = 15f; setTextColor(Ui.INK); isChecked = Prefs.voiceGuard(this@SettingsActivity)
             setOnCheckedChangeListener { _: CompoundButton, v: Boolean ->
