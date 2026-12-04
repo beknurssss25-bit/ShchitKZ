@@ -33,7 +33,7 @@ class LinkCheckActivity : AppCompatActivity() {
         when {
             intent?.action == Intent.ACTION_SEND -> {
                 val shared = intent.getStringExtra(Intent.EXTRA_TEXT) ?: ""
-                // v2.3: чек Kaspi или подделка под Kaspi — на экран проверки чека, источник «Поделиться».
+                // v2.3: ссылка на чек или подделка — на экран проверки чека, источник «Поделиться».
                 if (KaspiLink.receiptLike(shared) != null) {
                     startActivity(Intent(this, ReceiptCheckActivity::class.java).putExtra("text", shared).putExtra("source", "share"))
                     finish(); return

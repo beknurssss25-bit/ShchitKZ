@@ -508,7 +508,7 @@ def _receipt_work(data: bytes, qr_text: str, lang: str, client_id: str | None = 
 
 @app.post("/check-receipt-url")
 def check_receipt_url_ep(body: ReceiptUrlIn):
-    """Ссылка на чек Kaspi: вердикт по домену + (только для kaspi.kz) безопасная загрузка и разбор страницы."""
+    """Ссылка на чек: вердикт по домену + (только для официального домена банка) безопасная загрузка и разбор страницы."""
     r = ru.check_receipt_url(body.url, body.lang)
     r["source"] = body.source
     return r

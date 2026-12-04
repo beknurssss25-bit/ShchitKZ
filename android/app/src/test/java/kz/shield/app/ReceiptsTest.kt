@@ -32,7 +32,7 @@ import java.io.File
 fun fixture(name: String): String =
     ReceiptsTest::class.java.classLoader!!.getResource("receipts/$name.json")!!.readText()
 
-/** Чеки Kaspi v2.3: ссылки, домены, история, ручной ввод, буфер, QR со скриншота, «Поделиться», СМС/уведомления. */
+/** Чеки v2.3: ссылки, домены, история, ручной ввод, буфер, QR со скриншота, «Поделиться», СМС/уведомления. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = ShieldApp::class)
 class ReceiptsTest {
@@ -139,7 +139,7 @@ class ReceiptsTest {
             val e = ReceiptIntake.handle(c, fakeSms, "sms")
             assertNotNull(e)
             assertNull(ReceiptIntake.handle(c, fakeSms, "push"))          // та же ссылка из уведомления — не дублируем
-            assertNull(ReceiptIntake.handle(c, "Акция: https://shop.example.com", "sms")) // не Kaspi — не трогаем
+            assertNull(ReceiptIntake.handle(c, "Акция: https://shop.example.com", "sms")) // не ссылка на чек — не трогаем
             assertEquals(1, srv.hits.get())
             val nm = c.getSystemService(NotificationManager::class.java)
             val n = shadowOf(nm).allNotifications.last()

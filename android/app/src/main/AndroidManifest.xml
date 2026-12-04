@@ -71,7 +71,7 @@
         <activity android:name=".CallDetailActivity" android:exported="false" />
         <activity android:name=".ReceiptCheckActivity" android:exported="true" android:launchMode="singleTop"
             android:label="@string/share_receipt_label">
-            <!-- «Поделиться» / «Открыть» фото или PDF чека из Kaspi и других приложений -->
+            <!-- «Поделиться» / «Открыть» фото или PDF чека из приложения банка и других приложений -->
             <intent-filter android:label="@string/share_receipt_label">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

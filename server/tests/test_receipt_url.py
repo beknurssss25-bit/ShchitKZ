@@ -1,4 +1,4 @@
-"""Проверка ссылок на чеки Kaspi. Сеть не используется: http_get подменяется."""
+"""Проверка ссылок на чеки. Сеть не используется: http_get подменяется."""
 import pytest
 from fastapi.testclient import TestClient
 

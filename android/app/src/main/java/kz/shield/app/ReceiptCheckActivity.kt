@@ -31,8 +31,8 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 
 /**
- * 2.5.3: главный сценарий — выбрать фото / скриншот / PDF чека Kaspi и нажать «Проверить чек»: файл целиком уходит на
- * /check-receipt (у настоящих чеков Kaspi QR-кода обычно нет). Ссылка на чек и сканер QR — необязательные кнопки ниже.
+ * 2.5.3: главный сценарий — выбрать фото / скриншот / PDF чека и нажать «Проверить чек»: файл целиком уходит на
+ * /check-receipt (у настоящих чеков QR-кода обычно нет). Ссылка на чек и сканер QR — необязательные кнопки ниже.
  * Проверка чека: ссылка, фото, скриншот или PDF (в том числе «Поделиться» / «Открыть»).
  * Ссылки идут через ReceiptCheck (/check-receipt-url), если в QR на фото/странице PDF есть ссылка — тоже.
  * PDF на устройстве рисуется через PdfRenderer (превью + QR); файл целиком уходит на /check-receipt,
@@ -61,7 +61,7 @@ class ReceiptCheckActivity : AppCompatActivity() {
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let { setChosen(it, "photo") }
     }
-    /** Необязательный сканер QR (вторичная кнопка): ссылка на чек Kaspi из QR-кода. */
+    /** Необязательный сканер QR (вторичная кнопка): ссылка на чек из QR-кода. */
     private val scanQr = registerForActivityResult(com.journeyapps.barcodescanner.ScanContract()) { r ->
         r.contents?.let { handleQr(it) }
     }
@@ -260,9 +260,9 @@ class ReceiptCheckActivity : AppCompatActivity() {
             resultBox.removeAllViews()
             val j = o.json ?: run {
                 // 2.5.6: сервер недоступен — честная ошибка и «повторить». Никакой локальной проверки чека
-                // (в т.ч. по QR не от Kaspi): без сервера чек проверить нельзя.
+                // (в т.ч. по QR не с официального домена): без сервера чек проверить нельзя.
                 resultBox.addView(Ui.callout(this, "yellow", R.drawable.ic_warning, S.t("rc2_srv_down"), true))
-                // 2.5.7: без интернета читаем то, что можно на телефоне: ссылка из QR (не Kaspi) — проверка адреса локальными правилами
+                // 2.5.7: без интернета читаем то, что можно на телефоне: ссылка из QR (не с официального домена) — проверка адреса локальными правилами
                 o.qr?.takeIf { it.startsWith("http", ignoreCase = true) && o.error != null }?.let { q ->
                     resultBox.addView(Ui.caption(this, S.t("rc_offline_qr")).apply { setPadding(Ui.dp(this@ReceiptCheckActivity, 4), Ui.dp(this@ReceiptCheckActivity, 6), 0, 0) })
                     resultBox.addView(Ui.resultCard(this, LocalAnalyzer.url(q), "link"))
@@ -288,7 +288,7 @@ class ReceiptCheckActivity : AppCompatActivity() {
                 qr = decodeQr(page)
                 if (qr != null && KaspiLink.candidate(qr) != null) break
             }
-            // 2.5.6: по ссылочному пути — только Kaspi и похожие на Kaspi; чужой QR уходит на сервер вместе с файлом
+            // 2.5.6: по ссылочному пути — только ссылки на чеки и похожие на них; чужой QR уходит на сервер вместе с файлом
             val link = qr != null && KaspiLink.candidate(qr) != null
             val src = if (source in ReceiptStore.SOURCES && source != "photo") source else "pdf"
             if (link) return Outcome(pages.firstOrNull(), qr, true, null, null, src = src)
@@ -312,7 +312,7 @@ class ReceiptCheckActivity : AppCompatActivity() {
     internal fun onBitmap(bmp: Bitmap) {
         preview.setImageBitmap(bmp)
         preview.visibility = android.view.View.VISIBLE
-        // 2.5.6: как onFile — на сервер (Kaspi-ссылка из QR уйдёт по ссылочному пути), без локального «нет QR».
+        // 2.5.6: как onFile — на сервер (ссылка на чек из QR уйдёт по ссылочному пути), без локального «нет QR».
         val dir = File(cacheDir, "receipts").apply { mkdirs() }
         val f = File(dir, "bmp_${System.currentTimeMillis()}.jpg")
         f.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
@@ -322,7 +322,7 @@ class ReceiptCheckActivity : AppCompatActivity() {
     internal fun showResult(j: JSONObject, url: Boolean = false) {
         resultBox.addView(if (url) Ui.resultCard(this, j, "receipt") else Ui.resultCard(this, j, "receipt", Ui.receiptFileTitle(j)))
         val fieldsObj = j.optJSONObject("fields")
-        // 2.5.2: чек без QR — честный жёлтый заголовок «Чек без QR: проверьте поступление в приложении Kaspi»
+        // 2.5.2: чек без QR — честный жёлтый заголовок «Чек без QR: проверьте поступление в приложении банка»
         if (!url && j.optBoolean("no_qr") && j.optString("level") != "red")
             resultBox.addView(Ui.callout(this, "yellow", R.drawable.ic_receipt,
                 S.t(if (j.optBoolean("clean_noqr")) "rfile_noqr_hint" else "rc_noqr_title"), true))
@@ -361,7 +361,7 @@ class ReceiptCheckActivity : AppCompatActivity() {
         if (!url) resultBox.addView(Ui.callout(this, "yellow", R.drawable.ic_receipt, j.optString("disclaimer").ifEmpty { S.t("receipt_intro") }, true))
     }
 
-    /** «Данные чека»: только то, что реально прочитано со страницы Kaspi. Ничего не прочитано — так и пишем. */
+    /** «Данные чека»: только то, что реально прочитано со страницы банка. Ничего не прочитано — так и пишем. */
     private fun fieldsCard(j: JSONObject) {
         val f = j.optJSONObject("fields") ?: JSONObject()
         val rows = listOf("amount_raw" to "rc_f_amount", "date_raw" to "rc_f_date", "receipt_number" to "rc_f_number",

@@ -104,7 +104,7 @@ def test_noqr_payment_has_merchant_not_label_as_recipient():
 def test_noqr_kk_texts():
     r = analyze_receipt_image(CASES["transfer_kk"](), lang="kk")
     assert r["reasons"] == r["reasons_kk"]
-    assert any("мәтін бойынша оқылды" in x and "Kaspi" in x for x in r["reasons"])
+    assert any("мәтін бойынша оқылды" in x and "банк" in x for x in r["reasons"])
 
 
 def test_noqr_future_date_is_red():

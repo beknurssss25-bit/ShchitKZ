@@ -23,7 +23,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Реальные экраны v2.3 (чеки Kaspi) для демо-видео. Запуск: ./gradlew testDebugUnitTest --tests '*DemoReceiptShots'
+ * Реальные экраны v2.3 (проверка чеков) для демо-видео. Запуск: ./gradlew testDebugUnitTest --tests '*DemoReceiptShots'
  * Ответы сервера — фикстуры, полученные настоящей функцией сервера на вымышленных страницах (demo/make_receipt_fixtures.py).
  * Снимки и тексты уведомлений: app/build/demo (r*.png, r*_notif.json).
  */
@@ -88,7 +88,7 @@ class DemoReceiptShots {
 
     @Test fun scenes() {
         reset()
-        // 1. СМС со ссылкой на настоящий чек Kaspi: обнаружено, проверено, сохранено.
+        // 1. СМС со ссылкой на настоящий чек: обнаружено, проверено, сохранено.
         val sms = "Kaspi.kz: Вам перевели 15 000 ₸. Чек: https://kaspi.kz/receipt/7f3a9c21"
         val e1 = TestServer(200, fixture("sms_green_ru")).use { srv -> Prefs.setServerUrl(c, srv.url); ReceiptIntake.handle(c, sms, "sms")!! }
         saveNotif("r1")

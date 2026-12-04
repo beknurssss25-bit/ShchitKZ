@@ -49,11 +49,11 @@ class ReceiptRoutingTest {
     }
 
     @Test fun shareTargetIsLabelledAsReceiptCheck() {
-        assertEquals("Проверить чек Kaspi", c.getString(R.string.share_receipt_label))
+        assertEquals("Проверить чек", c.getString(R.string.share_receipt_label))
         val send = Intent(Intent.ACTION_SEND).setType("image/jpeg")
         val ri = c.packageManager.queryIntentActivities(send, 0).filter { it.activityInfo.name.endsWith("ReceiptCheckActivity") }
         assertTrue("ReceiptCheckActivity принимает SEND", ri.isNotEmpty())
-        assertEquals("Проверить чек Kaspi", ri.first().loadLabel(c.packageManager).toString())
+        assertEquals("Проверить чек", ri.first().loadLabel(c.packageManager).toString())
         val pdf = Intent(Intent.ACTION_SEND).setType("application/pdf")
         assertTrue(c.packageManager.queryIntentActivities(pdf, 0).any { it.activityInfo.name.endsWith("ReceiptCheckActivity") })
     }

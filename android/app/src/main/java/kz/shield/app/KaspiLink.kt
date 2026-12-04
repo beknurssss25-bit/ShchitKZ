@@ -6,7 +6,7 @@ import java.net.URI
 import java.text.Normalizer
 
 /**
- * Ссылки на чеки Kaspi без сети: поиск ссылки в тексте СМС/уведомления/буфера и проверка домена.
+ * Ссылки на чеки без сети: поиск ссылки в тексте СМС/уведомления/буфера и проверка домена.
  * Правила совпадают с сервером (server/app/receipt_url.py): настоящий — только kaspi.kz и его поддомены
  * на стандартном порту; похожие (kaspi-kz.top, kaspl.kz, kaspi.kz.secure-pay.top, punycode, кириллица) — подделка.
  */
@@ -21,7 +21,7 @@ object KaspiLink {
         URL_RE.findAll(text ?: "").map { it.value.trimEnd('.', ',', ';', ':', '!', '?', ')', '»') }
             .filter { it.contains('.') && !it.matches(Regex("[\\d.]+")) }.toList()
 
-    /** Главная ссылка из текста: похожие на Kaspi впереди, среди них — с путём или схемой. С https://, если схемы нет. */
+    /** Главная ссылка из текста: похожие на официальный домен впереди, среди них — с путём или схемой. С https://, если схемы нет. */
     fun extract(text: String?): String? {
         val found = findLinks(text)
         if (found.isEmpty()) return null
@@ -36,7 +36,7 @@ object KaspiLink {
     private fun kaspiish(u: String): Boolean { val l = u.lowercase(); return "kasp" in l || "xn--" in l }
 
     /**
-     * Есть ли в тексте ссылка, которую стоит проверить как чек: Kaspi или похожая на Kaspi.
+     * Есть ли в тексте ссылка, которую стоит проверить как чек: официальная или похожая на неё.
      * Остальные ссылки из СМС на сервер не отправляются (приватность).
      */
     fun candidate(text: String?): String? {
@@ -49,7 +49,7 @@ object KaspiLink {
     private val RECEIPT_PATH = Regex("(?i)receipt|cheque|check|chek|/qr|transfer")
 
     /**
-     * Для «Поделиться»: это похоже на чек Kaspi? Подделка под Kaspi — всегда (красное предупреждение);
+     * Для «Поделиться»: это похоже на ссылку на чек? Подделка — всегда (красное предупреждение);
      * настоящий kaspi.kz — если в тексте/адресе есть признаки чека (kaspi.kz/shop остаётся проверкой ссылки).
      */
     fun receiptLike(text: String?): String? {

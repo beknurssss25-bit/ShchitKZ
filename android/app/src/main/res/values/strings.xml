@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Щит KZ</string>
     <string name="share_label">Проверить в «Щит KZ»</string>
-    <string name="share_receipt_label">Проверить чек Kaspi</string>
+    <string name="share_receipt_label">Проверить чек</string>
     <string name="share_media_label">Щит KZ: фото/видео на ИИ</string>
     <string name="share_voice_label">Щит KZ: голосовое</string>
 </resources>

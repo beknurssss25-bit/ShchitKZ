@@ -180,7 +180,7 @@ abstract class ShotBase(private val mode: String) {
         shot("19_labels_trusted", Intent(app, BlacklistActivity::class.java).putExtra("tab", "trusted"), BlacklistActivity::class.java)
     }
 
-    // v2.3: чеки Kaspi
+    // v2.3: проверка чеков
     @Test fun receiptScreen() {
         val app = ApplicationProvider.getApplicationContext<android.content.Context>()
         shot("20_receipt", Intent(app, ReceiptCheckActivity::class.java), ReceiptCheckActivity::class.java)

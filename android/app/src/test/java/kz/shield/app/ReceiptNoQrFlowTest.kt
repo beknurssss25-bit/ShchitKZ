@@ -80,7 +80,7 @@ class CaptureServer(private val body: String) : AutoCloseable {
 }
 
 /**
- * 2.5.3: чек Kaspi БЕЗ QR — главный сценарий. Выбрать PDF/фото → «Проверить чек» → запрос на /check-receipt →
+ * 2.5.3: чек БЕЗ QR — главный сценарий. Выбрать PDF/фото → «Проверить чек» → запрос на /check-receipt →
  * жёлтый «Чек без QR…», а не ошибка про QR. Файлы — настоящие: receipt_original.pdf и его фото.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -191,9 +191,9 @@ class ReceiptNoQrFlowTest {
 
     @Test fun screenTitleAndTextsDoNotRequireQr() {
         S.lang = "kk"
-        assertEquals("Kaspi чекті тексеру (фото / PDF / скрин)", S.t("m_receipt"))
+        assertEquals("Чекті тексеру (фото / PDF / скрин)", S.t("m_receipt"))
         S.lang = "ru"
-        assertEquals("Проверка чека Kaspi (фото / PDF / скрин)", S.t("m_receipt"))
+        assertEquals("Проверка чека (фото / PDF / скрин)", S.t("m_receipt"))
         val a = Robolectric.buildActivity(ReceiptCheckActivity::class.java).setup().get()
         val t = texts(a.window.decorView)
         assertTrue(t.contains(S.t("m_receipt")))

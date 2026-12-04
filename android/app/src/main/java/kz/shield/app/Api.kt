@@ -180,7 +180,7 @@ object Api {
     fun checkText(c: Context, text: String): JSONObject =
         postJson(c, "/check-text", JSONObject().put("text", text).put("lang", S.lang))
 
-    /** Ссылка на чек Kaspi: сервер сам открывает только официальные адреса Kaspi (см. /check-receipt-url). */
+    /** Ссылка на чек: сервер сам открывает только официальные адреса банка (см. /check-receipt-url). */
     fun checkReceiptUrl(c: Context, url: String, source: String): JSONObject =
         postJson(c, "/check-receipt-url", JSONObject().put("url", url).put("lang", S.lang).put("source", source), 20000)
 

@@ -172,20 +172,20 @@ object LocalAnalyzer {
             val kaspi = host == "kaspi.kz" || host.endsWith(".kaspi.kz")
             when {
                 kaspi -> {
-                    reasons.put(if (S.lang == "kk") "QR ресми kaspi.kz доменіне сілтейді" else "QR ведёт на официальный домен kaspi.kz")
+                    reasons.put(if (S.lang == "kk") "QR банктің ресми доменіне сілтейді" else "QR ведёт на официальный домен банка")
                     official = if (url.contains("://")) url else "https://$url"
                     level = "yellow" // без OCR нельзя подтвердить поля — не зелёный
                 }
                 host.contains("kaspi") -> {
-                    reasons.put(if (S.lang == "kk") "QR Kaspi-ге ұқсас жалған мекенжайға сілтейді" else "QR ведёт на поддельный адрес, похожий на Kaspi")
+                    reasons.put(if (S.lang == "kk") "QR банкке ұқсас жалған мекенжайға сілтейді" else "QR ведёт на поддельный адрес банка")
                     level = "red"
                 }
                 host.isNotEmpty() -> {
-                    reasons.put(if (S.lang == "kk") "QR бөгде сайтқа сілтейді, kaspi.kz емес" else "QR ведёт на чужой сайт, а не на kaspi.kz")
+                    reasons.put(if (S.lang == "kk") "QR бөгде сайтқа сілтейді, банк сайты емес" else "QR ведёт на чужой сайт, а не на сайт банка")
                     level = "red"
                 }
                 else -> {
-                    reasons.put(if (S.lang == "kk") "QR kaspi.kz сілтемесі емес" else "QR не является ссылкой на kaspi.kz")
+                    reasons.put(if (S.lang == "kk") "QR банк сайтының сілтемесі емес" else "QR не является ссылкой на сайт банка")
                 }
             }
         }

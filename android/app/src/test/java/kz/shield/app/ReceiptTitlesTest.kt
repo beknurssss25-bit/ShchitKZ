@@ -38,7 +38,7 @@ class ReceiptTitlesTest {
 
     @Test fun headlinesRu() {
         assertTrue(shown(j("green")).contains("Чек выглядит настоящим"))
-        assertTrue(shown(j("yellow", noQr = true, clean = true)).contains("Чек выглядит настоящим — проверьте поступление в Kaspi"))
+        assertTrue(shown(j("yellow", noQr = true, clean = true)).contains("Чек выглядит настоящим — проверьте поступление в приложении банка"))
         assertTrue(shown(j("yellow", noQr = true)).contains("Чек нужно проверить"))
         assertTrue(shown(j("yellow")).contains("Чек нужно проверить"))
         assertTrue(shown(j("red")).contains("Чек, скорее всего, поддельный"))
@@ -46,7 +46,7 @@ class ReceiptTitlesTest {
 
     @Test fun headlinesKk() {
         assertTrue(shown(j("green"), "kk").contains("Чек нағызға ұқсайды"))
-        assertTrue(shown(j("yellow", true, true), "kk").contains("Чек нағызға ұқсайды — Kaspi-де түсімді тексеріңіз"))
+        assertTrue(shown(j("yellow", true, true), "kk").contains("Чек нағызға ұқсайды — банк қолданбасынан түсімді тексеріңіз"))
         assertTrue(shown(j("yellow", true), "kk").contains("Чекті тексеру керек"))
         assertTrue(shown(j("red"), "kk").contains("Чек, сірә, жалған"))
     }
