@@ -28,8 +28,8 @@ android {
         applicationId = "kz.shield.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 27
-        versionName = "2.5.9"
+        versionCode = 30
+        versionName = "2.5.10"
         // Адрес сервера по умолчанию: эмулятор -> компьютер. Меняется в Настройках приложения.
         // 2.5.7: ИИ-модели лежат в APK, нативные библиотеки onnxruntime — только для телефонов (arm64) и эмулятора (x86_64)
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }

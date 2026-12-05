@@ -147,19 +147,23 @@ class AlertActivity : AppCompatActivity() {
         val blacklisted = label == Label.SCAM
         val trusted = label == Label.TRUSTED
         val audioLive = j != null && MonitorBus.running && j.has("risk") && !blacklisted && !trusted
+        val micSilent = j != null && MonitorBus.running && j.optString("level") == "mic" && !blacklisted && !trusted
+        val liveRed = j != null && MonitorBus.running && j.optString("level") == "red" && !blacklisted && !trusted
         val view = currentView()
         var curLevel = when {
             blacklisted -> "red"
             trusted -> "green"
-            audioLive -> j!!.optString("level").takeIf { it.isNotEmpty() } ?: view.level
+            audioLive || micSilent || liveRed -> j!!.optString("level").takeIf { it.isNotEmpty() } ?: view.level
             else -> view.level
         }
         val accent = Ui.levelColor(curLevel)
         val risk = if (j != null && j.has("risk")) j.optInt("risk").coerceIn(0, 100) else null
         val shownReasons = ArrayList<String>()
-        if (audioLive) {
-            j!!.optJSONArray("reasons")?.let { for (i in 0 until it.length()) shownReasons += it.optString(i) }
-            j.optString("error")?.takeIf { it.isNotEmpty() }?.let { shownReasons.clear(); shownReasons += it }
+        if (audioLive || micSilent) {
+            if (audioLive) {
+                j!!.optJSONArray("reasons")?.let { for (i in 0 until it.length()) shownReasons += it.optString(i) }
+            }
+            j!!.optString("error").takeIf { it.isNotEmpty() }?.let { shownReasons.clear(); shownReasons += it }
         } else {
             shownReasons += view.reasons
         }
@@ -203,9 +207,13 @@ class AlertActivity : AppCompatActivity() {
             hdr.addView(Ui.badge(this, Ui.levelIcon(curLevel), accent, Color.WHITE, 72, 36).apply {
                 (layoutParams as LinearLayout.LayoutParams).apply { topMargin = Ui.dp(this@AlertActivity, 18); bottomMargin = Ui.dp(this@AlertActivity, 14) }
             })
-            val status = if (audioLive) Ui.levelTitle(curLevel) else view.title
-            hdr.addView(Ui.text(this, status, 28f, true, Color.WHITE))
-            val sub = if (audioLive) S.t("lvl_sub_" + (if (curLevel in listOf("red", "yellow", "green")) curLevel else "unknown")) else view.subtitle
+            val status = when {
+                liveRed -> S.t("live_red_warn")
+                audioLive || micSilent -> Ui.levelTitle(curLevel)
+                else -> view.title
+            }
+            hdr.addView(Ui.text(this, status, if (liveRed) 32f else 28f, true, Color.WHITE))
+            val sub = if (audioLive || micSilent) S.t("lvl_sub_" + (if (curLevel in listOf("red", "yellow", "green")) curLevel else "unknown")) else view.subtitle
             if (sub.isNotBlank()) hdr.addView(Ui.text(this, sub, 15f, false, Color.WHITE).apply { alpha = 0.9f })
             if (audioLive && risk != null) {
                 hdr.addView(Ui.text(this, S.f("risk", risk), 13f, true, Color.WHITE).apply { setPadding(0, Ui.dp(this@AlertActivity, 14), 0, 0) })
@@ -252,6 +260,11 @@ class AlertActivity : AppCompatActivity() {
                 })
             }
             col.addView(rc)
+        }
+        if (micSilent) {
+            col.addView(Ui.button(this, S.t("mic_voice_instead"), Ui.BLUE, R.drawable.ic_mic) {
+                startActivity(Intent(this, VoiceNoteActivity::class.java))
+            }.apply { layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = Ui.dp(this@AlertActivity, 8) } })
         }
 
         if (j != null) {
