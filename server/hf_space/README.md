@@ -35,7 +35,11 @@ Docker Spaces на бесплатном `cpu-basic` сейчас требуют 
 ## Веб-демо для жюри (INNOFEST 2026)
 
 Корень Space (`/`, `/demo`) — страница на казахском (переключатель RU): проверка текста SMS/WhatsApp, номера, ссылки,
-чека (фото/PDF, в том числе без QR) и голосового. APK 2.5.2 лежит на самом Space: `/download/ShieldKZ-2.5.2.apk`.
+чека (фото/PDF, в том числе без QR) и голосового. Актуальный APK — **2.5.12**:
+основная [release-сборка](https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-release.apk?download=true)
+(ставится поверх предыдущей release, удалять приложение не нужно) и
+[debug-сборка](https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-debug.apk?download=true).
+На лендинге Space те же ссылки и QR; `/download/` перенаправляет на release.
 Голос на Space не считается (тяжёлых моделей нет): страница пересылает файл на основной сервер, адрес которого берёт из
 подписанного объявления ntfy (секрет Space `SHIELD_NTFY_TOPIC`), и честно сообщает, если он недоступен.
 Остальные маршруты API приложения не менялись.

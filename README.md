@@ -13,9 +13,21 @@
 
 Клиент написан на **Kotlin**, сервер — на **Python (FastAPI)**. Рабочий проект: [https://beknurrr-shield-kz.hf.space](https://beknurrr-shield-kz.hf.space).
 
-Версия исходников в этом репозитории — **2.5.9** (`versionCode` 27), с офлайн-моделями на телефоне.
+Версия исходников в этом репозитории — **2.5.12** (`versionCode` 32), с офлайн-моделями на телефоне.
 
 Проект для **INNOFEST Kyzylorda 2026**, секция AI Software Development.
+
+## Скачать приложение
+
+Основная сборка — **2.5.12 release**. Она ставится поверх предыдущей release-версии (2.4.x / 2.5.0–2.5.6), удалять приложение не нужно:
+
+- [ShieldKZ-v2.5.12-release.apk](https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-release.apk?download=true) — 585.4 MB (613 828 537 байт), SHA-256 `81b7187c4939c8ac1306850ccd529285383d61e5bcbd9e1e95395f61f760eb88`
+
+Debug-сборка 2.5.12 (другая подпись, поверх release не встанет):
+
+- [ShieldKZ-v2.5.12-debug.apk](https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-debug.apk?download=true) — 586.5 MB (614 992 883 байт), SHA-256 `858113a626ef975b00c1e9b420178d67253db0a39758d619833920fc9ca5a8ca`
+
+APK лежат в датасете [Beknurrr/shield-kz-apk](https://huggingface.co/datasets/Beknurrr/shield-kz-apk), в этот репозиторий они не входят.
 
 ## Структура папок
 

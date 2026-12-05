@@ -52,9 +52,11 @@ android {
 
     buildTypes {
         release {
-            // R8: сжатие и обфускация кода библиотек, удаление неиспользуемых ресурсов. Правила — proguard-rules.pro.
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // 2.5.12-release: minify/R8 and resource shrinking disabled so ONNX Runtime,
+            // JNI, models and reflection stay intact and APK content matches the debug build.
+            // Original release had isMinifyEnabled/isShrinkResources = true.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }

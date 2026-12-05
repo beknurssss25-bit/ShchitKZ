@@ -25,7 +25,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import File, Form, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 
 log = logging.getLogger("shield.web_demo")
 
@@ -50,8 +50,27 @@ SRC_256_NAME = "ShieldKZ-2.5.6-source.zip"
 SRC_256_PATH = HERE / "ShieldKZ-v2.5.6-source.zip"
 APK_257F_NAME = "ShieldKZ-2.5.7-full.apk"
 APK_257F_PATH = HERE / "ShieldKZ-v2.5.7-full.apk"
-LATEST_VERSION, LATEST_NAME, LATEST_PATH = "2.5.7 (полная, офлайн)", APK_257F_NAME, APK_257F_PATH   # на лендинге — всегда последняя
-LATEST_DEBUG_NAME, LATEST_DEBUG_PATH = APK_256D_NAME, APK_256D_PATH
+APK_258F_NAME = "ShieldKZ-2.5.8-full.apk"
+APK_258F_URL = "https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-2.5.8-full.apk?download=true"
+APK_258F_SHA256 = "3499d7cd56c3611a9251a4120ef722ccbbf64a92964bd3f780d6568b51e7bfbd"
+APK_258F_SIZE = 610915988
+APK_259_NAME = "ShieldKZ-v2.5.9-debug.apk"
+APK_259_NAME_ALT = "ShieldKZ-2.5.9-debug.apk"
+APK_259_URL = "https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.9-debug.apk?download=true"
+APK_259_SHA256 = "0f53e4b3920321450f430bf1c7090db1fa1e82e27824ba12b3692b36d1d77670"
+APK_259_SIZE = 614992879
+APK_2512R_NAME = "ShieldKZ-v2.5.12-release.apk"
+APK_2512R_URL = "https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-release.apk?download=true"
+APK_2512R_SHA256 = "81b7187c4939c8ac1306850ccd529285383d61e5bcbd9e1e95395f61f760eb88"
+APK_2512R_SIZE = 613828537
+APK_2512D_NAME = "ShieldKZ-v2.5.12-debug.apk"
+APK_2512D_URL = "https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-debug.apk?download=true"
+APK_2512D_SHA256 = "858113a626ef975b00c1e9b420178d67253db0a39758d619833920fc9ca5a8ca"
+APK_2512D_SIZE = 614992883
+APK_QR_PATH = HERE / "apk-qr.png"
+# На лендинге основная кнопка и QR — release 2.5.12 (ставится поверх предыдущей release). Debug — отдельная ссылка.
+LATEST_VERSION, LATEST_NAME, LATEST_PATH = "2.5.12", APK_2512R_NAME, APK_257F_PATH
+LATEST_DEBUG_NAME, LATEST_DEBUG_PATH = APK_2512D_NAME, APK_257F_PATH
 APK_DEBUG_NAME = "ShieldKZ-2.5.2-debug.apk"
 APK_DEBUG_PATH = HERE / "ShieldKZ-v2.5.2-debug.apk"
 SAMPLES = {
@@ -181,7 +200,7 @@ def _rate_ok(ip: str, limit: int = 6, window: float = 600.0) -> bool:
         return ok
 
 
-def attach(fastapi_app, client_ip) -> None:
+def attach(fastapi_app, client_ip, include_root: bool = True) -> None:
     """Добавляет страницу и мост в НАЧАЛО списка маршрутов (как делает space.py для API)."""
     import asyncio
 
@@ -191,10 +210,10 @@ def attach(fastapi_app, client_ip) -> None:
         return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
     def info():
-        return {"version": LATEST_VERSION, "apk": f"/download/{LATEST_NAME}", "apk_sha256": _apk_sha(LATEST_PATH),
-                "apk_size": LATEST_PATH.stat().st_size if LATEST_PATH.exists() else 0,
-                "apk_debug": f"/download/{LATEST_DEBUG_NAME}", "apk_debug_sha256": _apk_sha(LATEST_DEBUG_PATH),
-                "apk_debug_size": LATEST_DEBUG_PATH.stat().st_size if LATEST_DEBUG_PATH.exists() else 0}
+        return {"version": LATEST_VERSION, "apk": APK_2512R_URL, "apk_sha256": APK_2512R_SHA256,
+                "apk_size": APK_2512R_SIZE,
+                "apk_debug": APK_2512D_URL, "apk_debug_sha256": APK_2512D_SHA256,
+                "apk_debug_size": APK_2512D_SIZE}
 
     async def voice_status():
         url, why = await asyncio.to_thread(main_server)
@@ -271,11 +290,30 @@ def attach(fastapi_app, client_ip) -> None:
             return FileResponse(path, media_type="application/zip", filename=name)
         return f
 
+    def apk_latest():
+        return RedirectResponse(APK_2512R_URL, status_code=302)
+
+    def apk_debug_latest():
+        return RedirectResponse(APK_2512D_URL, status_code=302)
+
+    def apk_259():
+        return RedirectResponse(APK_259_URL, status_code=302)
+
+    def apk_qr():
+        if not APK_QR_PATH.exists():
+            return JSONResponse({"detail": "not found"}, status_code=404)
+        return FileResponse(APK_QR_PATH, media_type="image/png", headers={"Cache-Control": "no-cache"})
+
     _reseed_demo()
-    routes = [
-        ("/", page, ["GET"]), ("/demo", page, ["GET"]), ("/demo/", page, ["GET"]),
+    routes = []
+    if include_root:
+        routes.append(("/", page, ["GET"]))
+    routes.extend([
+        ("/demo", page, ["GET"]), ("/demo/", page, ["GET"]),
         ("/demo/info", info, ["GET"]), ("/demo/voice-status", voice_status, ["GET"]),
         ("/demo/voice", voice, ["POST"]), ("/demo/sample/{name}", sample, ["GET"]),
+        ("/demo/apk-qr.png", apk_qr, ["GET"]),
+        ("/download", apk_latest, ["GET"]), ("/download/", apk_latest, ["GET"]),
         (f"/download/{APK_NAME}", apk, ["GET"]), (f"/{APK_NAME}", apk, ["GET"]),
         (f"/download/{APK_DEBUG_NAME}", apk_debug, ["GET"]),
         (f"/download/{APK_253_NAME}", apk253, ["GET"]),
@@ -285,8 +323,13 @@ def attach(fastapi_app, client_ip) -> None:
         (f"/download/{APK_256_NAME}", _apk_resp(APK_256_PATH, APK_256_NAME), ["GET"]),
         (f"/download/{APK_256D_NAME}", _apk_resp(APK_256D_PATH, APK_256D_NAME), ["GET"]),
         (f"/download/{APK_257F_NAME}", _apk_resp(APK_257F_PATH, APK_257F_NAME), ["GET"]),
+        (f"/download/{APK_258F_NAME}", apk_latest, ["GET"]),
+        (f"/download/{APK_259_NAME}", apk_259, ["GET"]),
+        (f"/download/{APK_259_NAME_ALT}", apk_259, ["GET"]),
+        (f"/download/{APK_2512R_NAME}", apk_latest, ["GET"]),
+        (f"/download/{APK_2512D_NAME}", apk_debug_latest, ["GET"]),
         (f"/download/{SRC_256_NAME}", _src_resp(SRC_256_PATH, SRC_256_NAME), ["GET"]),
-    ]
+    ])
     paths = {p for p, _, _ in routes}
     keep = [r for r in fastapi_app.router.routes if getattr(r, "path", None) not in paths]
     fastapi_app.router.routes[:] = keep

@@ -93,6 +93,7 @@ ul.rs li.r:before{content:"✕";color:var(--red)}ul.rs li.y:before{content:"!";c
 .small{font-size:12px;color:var(--mut)}
 .apk{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .apk .meta{flex:1;min-width:200px}
+.apk-qr{width:168px;height:168px;background:#fff;padding:8px;border-radius:10px;box-sizing:border-box}
 .hash{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;color:var(--mut)}
 footer{background:var(--bg);color:#cfe0ff;padding:22px 16px 34px;font-size:14px}
 footer .in{max-width:880px;margin:0 auto}
@@ -114,7 +115,7 @@ footer .sm{font-size:12px;opacity:.7;margin-top:10px}
 </header>
 
 <div class="hero"><div class="in">
-  <div class="tags"><span>INNOFEST Qyzylorda 2026</span><span>AI Software</span><span>Заң мен тәртіп</span><span>v2.5.2</span></div>
+  <div class="tags"><span>INNOFEST Qyzylorda 2026</span><span>AI Software</span><span>Заң мен тәртіп</span><span>v2.5.12</span></div>
   <h1 data-i="h1"></h1>
   <p data-i="lead"></p>
   <a class="btn" href="#sms" data-i="try"></a>
@@ -182,13 +183,14 @@ footer .sm{font-size:12px;opacity:.7;margin-top:10px}
   <h2><span class="ic">📱</span><span data-i="t_apk"></span></h2>
   <p class="sub" data-i="s_apk"></p>
   <div class="apk">
-    <div class="meta"><b id="apkVer">Shield KZ 2.5.8 (полная, офлайн)</b> <span class="small">· Android · <span id="apkSize">583 MB</span></span>
-      <div class="hash">SHA-256: <span id="apkSha">…</span></div></div>
-    <a class="btn" id="apkBtn" href="/download/ShieldKZ-2.5.8-full.apk" download data-i="dl"></a>
+    <div class="meta"><b id="apkVer">Shield KZ 2.5.12</b> <span class="small">· Android · <span id="apkSize">585.4 MB</span></span>
+      <div class="hash">SHA-256: <span id="apkSha">81b7187c4939c8ac1306850ccd529285383d61e5bcbd9e1e95395f61f760eb88</span></div></div>
+    <a class="btn" id="apkBtn" href="https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-release.apk?download=true" download data-i="dl"></a>
+    <a id="apkQrLink" href="https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-release.apk?download=true" title="QR — Shield KZ 2.5.12 release"><img id="apkQr" class="apk-qr" src="/demo/apk-qr.png" width="168" height="168" alt="QR: скачать Shield KZ 2.5.12 release"></a>
   </div>
   <p class="note" data-i="apk_note"></p>
-  <p class="note"><a id="apkDBtn" href="/download/ShieldKZ-2.5.6-debug.apk" download style="color:var(--pri2)" data-i="apk_debug"></a> <span class="small">· <span id="apkDSize">6.3 MB</span></span>
-  <span class="hash">SHA-256: <span id="apkDSha">…</span></span></p>
+  <p class="note"><a id="apkDBtn" href="https://huggingface.co/datasets/Beknurrr/shield-kz-apk/resolve/main/ShieldKZ-v2.5.12-debug.apk?download=true" download style="color:var(--pri2)" data-i="apk_debug"></a> <span class="small">· <span id="apkDSize">586.5 MB</span></span>
+  <span class="hash">SHA-256: <span id="apkDSha">858113a626ef975b00c1e9b420178d67253db0a39758d619833920fc9ca5a8ca</span></span></p>
 </section>
 </main>
 
@@ -228,7 +230,7 @@ c2h:"ЖИ не істейді",c2r:"нейрожелілер мен модель
 c3h:"Біздің жұмыс",c3r:"өзіміз жасадық",
 who_note:"Мәтін талдауында нейросеть жоқ: ол біздің өз ережелеріміз (салмақтары бар тіркестер). Getcontact кілті бұл демода қосылмаған.",
 t_apk:"Қосымшаны жүктеу",s_apk:"Android қосымшасы: қоңырау кезінде үнсіз қорғау, SMS, сілтеме, QR, чек және дауыс тексеруі.",dl:"APK жүктеу",
-apk_note:"Орнату үшін Android-те «белгісіз көздерден орнатуға» рұқсат беріңіз. Файл 2.5.1 нұсқасының үстіне орнатылады.",apk_debug:"Debug нұсқасы (APK, 2.5.2)",
+apk_note:"Орнату үшін Android-те «белгісіз көздерден орнатуға» рұқсат беріңіз. Негізгі файл бұрынғы release-нұсқаның үстіне орнатылады, қосымшаны жоюдың қажеті жоқ.",apk_debug:"Debug нұсқасы (APK, 2.5.12)",
 f_title:"Авторлар",f_author:"11-сынып оқушысы, автор",f_sup:"жетекші",f_co:"бірлесіп орындаушы",
 f_small:"INNOFEST Qyzylorda 2026 · AI Software · Заң мен тәртіп. Бұл эвристикалық және ЖИ бағасы, банктің немесе құқық қорғау органының растауы емес.",
 running:"Тексеру басталды…",stage_up:"Файл жіберілуде…",stage_an:"Талдау…",stage_ocr:"Чек мәтіні танылуда…",stage_voice:"Дауыс талданып жатыр…",
@@ -278,7 +280,7 @@ c2h:"Что делает ИИ",c2r:"нейросети и модели",
 c3h:"Наша работа",c3r:"сделали сами",
 who_note:"В анализе текста нет нейросети: это наши собственные правила (фразы с весами). Ключ Getcontact в этой демо-версии не подключён.",
 t_apk:"Скачать приложение",s_apk:"Android-приложение: тихая защита во время звонка, проверка SMS, ссылок, QR, чеков и голоса.",dl:"Скачать APK",
-apk_note:"Для установки разрешите на Android «установку из неизвестных источников». Файл ставится поверх версии 2.5.1.",apk_debug:"Debug-версия (APK, 2.5.2)",
+apk_note:"Для установки разрешите на Android «установку из неизвестных источников». Основной файл ставится поверх предыдущей release-версии, удалять приложение не нужно.",apk_debug:"Debug-версия (APK, 2.5.12)",
 f_title:"Авторы",f_author:"ученик 11 класса, автор",f_sup:"руководитель",f_co:"соисполнитель",
 f_small:"INNOFEST Qyzylorda 2026 · AI Software · Заң мен тәртіп. Это эвристическая и ИИ-оценка, а не подтверждение банка или правоохранительных органов.",
 running:"Проверка запущена…",stage_up:"Отправляем файл…",stage_an:"Анализ…",stage_ocr:"Распознавание чека…",stage_voice:"Анализ голоса…",
@@ -492,7 +494,7 @@ async function sampleVoice(){
   try{const b=await sampleBlob("voice_scam_ru.wav");$("voiceName").textContent="voice_scam_ru.wav";$("voiceName").classList.add("has");$("voiceFile").value="";checkVoice(b,"voice_scam_ru.wav")}catch(e){const r=$("voiceRes");r.textContent="";r.appendChild(el("div","err",t("e_net")))}
 }
 /* ---------- APK ---------- */
-fetch("/demo/info").then(r=>r.json()).then(j=>{if(j.apk)$("apkBtn").href=j.apk;if(j.apk_debug)$("apkDBtn").href=j.apk_debug;if(j.version)$("apkVer").textContent="Shield KZ "+j.version;if(j.apk_sha256)$("apkSha").textContent=j.apk_sha256;if(j.apk_debug_sha256)$("apkDSha").textContent=j.apk_debug_sha256;if(j.apk_debug_size)$("apkDSize").textContent=(j.apk_debug_size/1048576).toFixed(1)+" MB";if(j.apk_size)$("apkSize").textContent=(j.apk_size/1048576).toFixed(1)+" MB"}).catch(()=>{});
+fetch("/demo/info").then(r=>r.json()).then(j=>{if(j.apk){$("apkBtn").href=j.apk;const q=$("apkQrLink");if(q)q.href=j.apk;}if(j.apk_debug)$("apkDBtn").href=j.apk_debug;if(j.version)$("apkVer").textContent="Shield KZ "+j.version;if(j.apk_sha256)$("apkSha").textContent=j.apk_sha256;if(j.apk_debug_sha256)$("apkDSha").textContent=j.apk_debug_sha256;if(j.apk_debug_size)$("apkDSize").textContent=(j.apk_debug_size/1048576).toFixed(1)+" MB";if(j.apk_size)$("apkSize").textContent=(j.apk_size/1048576).toFixed(1)+" MB"}).catch(()=>{});
 document.documentElement.lang=L;render();pollVoice();setInterval(pollVoice,60000);
 </script>
 </body>
