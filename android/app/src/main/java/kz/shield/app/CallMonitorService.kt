@@ -32,6 +32,10 @@ class CallMonitorService : Service() {
         const val SR = 16000
         const val CHUNK_SEC = 5
         const val MAX_MINUTES = 15
+        /** 2.5.12: пик (1.0 = 32768) ниже этого значения ~1 с подряд = источник отдаёт тишину -> сразу следующий источник. */
+        const val SWITCH_PEAK = 0.004f
+        /** Чистый «железный» ноль: только такой звук можно не отправлять (после того как все источники исчерпаны). */
+        const val ZERO_PEAK = 0.0005f
         const val ACTION_STOP = "kz.shield.app.STOP"
 
         /**
@@ -152,11 +156,11 @@ class CallMonitorService : Service() {
      * Пик и RMS, нормализованные так, что 1.0 = 32768 (полная шкала int16).
      * Тишина железа — только когда пик почти ноль (~0.004). Тихую живую речь не отбрасываем.
      */
-    private fun peakAndRms(b: ByteArray, len: Int): Pair<Float, Float> {
+    private fun peakAndRms(b: ByteArray, from: Int, len: Int): Pair<Float, Float> {
         var peak = 0
         var sumSq = 0.0
         var n = 0
-        var i = 0
+        var i = from
         while (i + 1 < len) {
             val v = ((b[i + 1].toInt() shl 8) or (b[i].toInt() and 0xFF)).toShort().toInt()
             val a = if (v < 0) -v else v
@@ -170,74 +174,105 @@ class CallMonitorService : Service() {
         return (peak / scale) to rms
     }
 
+    /**
+     * 2.5.12: читаем по ~1 с. Источник отдал ~ноль (пик < SWITCH_PEAK) 1 с -> сразу следующий (VOICE_RECOGNITION -> MIC ->
+     * UNPROCESSED -> CAMCORDER), не ждём два куска по 5 с. Куски не теряем: шлём каждый, у которого есть звук, и неполный остаток
+     * при остановке (>= 1 с). Пропускаем только чистый ноль после того, как исчерпаны все источники; тогда — подсказка mic_silent
+     * и остановка примерно через 30 с тишины.
+     */
     @SuppressLint("MissingPermission")
     private fun recordLoop(number: String, session: String) {
         val minBuf = AudioRecord.getMinBufferSize(SR, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val buf = maxOf(minBuf, SR * 2)
         val sources = sourceList()
         var idx = 0
-        var rec: AudioRecord? = null
-        while (idx < sources.size && rec == null) {
-            rec = startOrNull(sources[idx], buf)
-            if (rec == null) idx++
+        var first: AudioRecord? = null
+        while (idx < sources.size && first == null) {
+            first = startOrNull(sources[idx], buf)
+            if (first == null) idx++
         }
-        if (rec == null) { stopAll(); return }
+        var cur: AudioRecord = first ?: run { stopAll(); return }
         val chunkBytes = SR * 2 * CHUNK_SEC
+        val subBytes = SR * 2
+        val minSend = SR * 2
         val deadline = System.currentTimeMillis() + MAX_MINUTES * 60_000L
-        var silentChunks = 0
+        var pcm = ByteArray(chunkBytes)
+        var off = 0
+        var zeroMs = 0L
         var exhausted = false
         var warned = false
         var silentAfterMs = 0L
+        var readErrors = 0
+
+        fun switchSource(): Boolean {
+            var next = idx + 1
+            var nextRec: AudioRecord? = null
+            while (next < sources.size && nextRec == null) {
+                nextRec = startOrNull(sources[next], buf)
+                if (nextRec == null) next++
+            }
+            if (nextRec == null) return false
+            runCatching { cur.stop() }; cur.release()
+            cur = nextRec
+            idx = next
+            return true
+        }
+
+        fun submit(data: ByteArray, len: Int): Boolean {
+            val wav = Wav.wrap(data.copyOf(len), SR)
+            return try {
+                uploader.execute { upload(wav, session, number) }  // запись продолжается, пока идёт анализ
+                true
+            } catch (_: java.util.concurrent.RejectedExecutionException) { false }
+        }
+
         try {
             while (active && System.currentTimeMillis() < deadline) {
-                val pcm = ByteArray(chunkBytes)
-                var off = 0
-                while (active && off < chunkBytes) {
-                    val n = rec!!.read(pcm, off, chunkBytes - off)
-                    if (n <= 0) break
-                    off += n
-                }
-                if (off < SR) continue
-                val (peak, _) = peakAndRms(pcm, off)
-                // Пик ~0 (нормализованный < 0.004) — микрофон глушит. Тихую речь с пиком выше порога отправляем.
-                if (peak < 0.004f) {
-                    silentChunks++
-                    if (!exhausted && silentChunks >= 2) {
-                        var nextIdx = idx + 1
-                        var nextRec: AudioRecord? = null
-                        while (nextIdx < sources.size && nextRec == null) {
-                            nextRec = startOrNull(sources[nextIdx], buf)
-                            if (nextRec == null) nextIdx++
-                        }
-                        if (nextRec != null) {
-                            rec?.let { runCatching { it.stop() }; it.release() }
-                            rec = nextRec
-                            idx = nextIdx
-                            silentChunks = 0
-                            continue
-                        } else {
-                            exhausted = true
-                        }
-                    }
-                    if (exhausted) {
-                        if (!warned) {
-                            warned = true
-                            MonitorBus.post(org.json.JSONObject().put("level", "mic").put("error", S.t("mic_silent")))
-                        }
-                        silentAfterMs += (off / 2) * 1000L / SR
-                        if (silentAfterMs >= 30_000L) break
-                    }
+                val start = off
+                val n = cur.read(pcm, off, minOf(subBytes, chunkBytes - off))
+                if (n < 0) {
+                    readErrors++
+                    if (readErrors >= 3) {
+                        if (!switchSource()) break
+                        readErrors = 0
+                    } else Thread.sleep(50)
                     continue
                 }
-                silentChunks = 0
-                silentAfterMs = 0
-                val wav = Wav.wrap(pcm.copyOf(off), SR)
-                try {
-                    uploader.execute { upload(wav, session, number) }  // запись продолжается, пока идёт анализ
-                } catch (_: java.util.concurrent.RejectedExecutionException) { break }
+                if (n == 0) { Thread.sleep(20); continue }
+                readErrors = 0
+                off += n
+                val (peak, _) = peakAndRms(pcm, start, off)
+                if (peak < SWITCH_PEAK) {
+                    zeroMs += n / 2 * 1000L / SR
+                    if (!exhausted && zeroMs >= 900L) {
+                        if (switchSource()) { off = start; zeroMs = 0; continue }
+                        exhausted = true
+                    }
+                    if (peak < ZERO_PEAK) {
+                        off = start  // чистый ноль серверу ни к чему
+                        if (exhausted) {
+                            if (!warned) {
+                                warned = true
+                                MonitorBus.post(org.json.JSONObject().put("level", "mic").put("error", S.t("mic_silent")))
+                            }
+                            silentAfterMs += n / 2 * 1000L / SR
+                            if (silentAfterMs >= 30_000L) break
+                        }
+                        continue
+                    }
+                } else {
+                    zeroMs = 0; silentAfterMs = 0; warned = false
+                }
+                if (off >= chunkBytes) {
+                    if (!submit(pcm, off)) break
+                    pcm = ByteArray(chunkBytes); off = 0
+                }
             }
+            // остановка/конец звонка: неполный кусок со звуком (>= 1 с) тоже уходит на анализ
+            if (off >= minSend && peakAndRms(pcm, 0, off).first >= ZERO_PEAK) submit(pcm, off)
         } finally {
-            runCatching { rec.stop() }; rec.release()
+            runCatching { cur.stop() }; cur.release()
+            uploader.shutdown()  // уже поставленные куски (в т.ч. последний) дойдут до сервера
         }
         if (active) stopAll()
     }
@@ -256,7 +291,8 @@ class CallMonitorService : Service() {
                 j.optJSONArray("reasons")?.let { for (i in 0 until it.length()) reasons += it.optString(i) }
                 Notifier.callAlert(this, number, level, reasons)
             }
-            Notifier.notify(this, Notifier.ID_MONITOR, NotificationCompat.Builder(this, Notifier.CH_MONITOR)
+            // после остановки (последний кусок ещё в пути) постоянное уведомление не обновляем: его уже убрали
+            if (active) Notifier.notify(this, Notifier.ID_MONITOR, NotificationCompat.Builder(this, Notifier.CH_MONITOR)
                 .setSmallIcon(R.drawable.ic_stat_shield).setContentTitle(S.t("lvl_$level"))
                 .setContentText(S.f("risk", j.optInt("risk"))).setOngoing(true).setSilent(true))
         } catch (e: Throwable) {
@@ -274,5 +310,6 @@ class CallMonitorService : Service() {
         stopSelf()
     }
 
-    override fun onDestroy() { active = false; try { uploader.shutdownNow() } catch (_: Throwable) { }; super.onDestroy() }
+    // 2.5.12: запись сама закрывает uploader (shutdown) после отправки последнего куска; без записи — сразу
+    override fun onDestroy() { active = false; if (worker == null) { try { uploader.shutdownNow() } catch (_: Throwable) { } }; super.onDestroy() }
 }

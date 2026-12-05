@@ -16,6 +16,9 @@ log = logging.getLogger("shield.audio")
 
 DEEPFAKE_MODEL = os.environ.get("DEEPFAKE_MODEL", "mo-thecreator/Deepfake-audio-detection")
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "base")  # tiny / base / small
+# 2.5.12: для казахского base слишком слаб — отдельная модель (лениво). При сбое загрузки остаёмся на base.
+WHISPER_MODEL_KK = os.environ.get("WHISPER_MODEL_KK", "medium")  # small быстрее (~1.3 с на 5 с звука), medium точнее (~3.3 с)
+KK_RU_SWITCH_PROB = float(os.environ.get("KK_RU_SWITCH_PROB", "0.8"))
 DISABLE_MODELS = os.environ.get("DISABLE_MODELS", "0") == "1"
 SR = 16000
 
@@ -25,6 +28,8 @@ _df_pipe = None
 _df_error: str | None = None
 _whisper = None
 _wh_error: str | None = None
+_whisper_kk = None
+_wh_kk_error: str | None = None
 
 
 def load_audio(data: bytes) -> np.ndarray:
@@ -82,6 +87,24 @@ def _get_whisper():
     return _whisper
 
 
+def _get_whisper_kk():
+    """Казахская модель (faster-whisper medium по умолчанию, small через WHISPER_MODEL_KK=small). None — не загрузилась: вызывающий берёт base."""
+    global _whisper_kk, _wh_kk_error
+    if DISABLE_MODELS:
+        return None
+    with _lock:
+        if _whisper_kk is None and _wh_kk_error is None:
+            try:
+                from faster_whisper import WhisperModel
+                _whisper_kk = WhisperModel(WHISPER_MODEL_KK, device="cpu", compute_type="int8",
+                                           download_root=os.environ.get("WHISPER_DIR"))
+                log.info("whisper (kk) loaded: %s", WHISPER_MODEL_KK)
+            except Exception as e:
+                _wh_kk_error = f"казахская модель недоступна, используется {WHISPER_MODEL}: {type(e).__name__}"
+                log.exception("whisper kk load failed")
+    return _whisper_kk
+
+
 def deepfake_probability(audio: np.ndarray) -> float | None:
     """Вероятность (0..1), что голос синтетический. None — если модель недоступна."""
     pipe = _get_deepfake()
@@ -111,12 +134,36 @@ def _transcript_too_short(text: str, audio: np.ndarray) -> bool:
     return dur >= 4.0 and len(words) < max(4, int(dur * 0.6))
 
 
+PROMPT_RU = "Разговор по телефону. Банк, код, СМС, перевод, Kaspi."
+PROMPT_KK = "Телефон арқылы сөйлесу. Банк, код, СМС, аударым, Kaspi."
+
+
 def transcribe(audio: np.ndarray, language: str | None = None) -> tuple[str, str | None]:
-    model = _get_whisper()
-    if model is None or len(audio) < SR // 2:
+    """language='kk' -> казахская модель (small) с language=kk; переключаемся на русский (base) только если
+    детектор языка уверенно (>= KK_RU_SWITCH_PROB) слышит русский. Нет kk-модели -> base. ru/None -> как раньше."""
+    if len(audio) < SR // 2:
         return "", None
     lang = language if language in ("ru", "kk") else None
-    prompt = "Разговор по телефону. Банк, код, СМС, перевод, Kaspi."
+    model = None
+    with _infer_lock:
+        if lang == "kk":
+            kk = _get_whisper_kk()
+            if kk is not None:
+                try:
+                    # язык определяем дешёвой моделью base (≈0.2 с); на крупной kk-модели это стоило бы ещё 0.6-1.6 с на кусок
+                    det, prob, _ = (_get_whisper() or kk).detect_language(audio, vad_filter=False)
+                    if det == "ru" and prob >= KK_RU_SWITCH_PROB:
+                        lang = "ru"   # человек говорит по-русски, хотя в приложении выбран казахский
+                    else:
+                        model = kk
+                except Exception:
+                    log.exception("language detection failed — keep kk")
+                    model = kk
+    if model is None:
+        model = _get_whisper()
+        if model is None:
+            return "", None
+    prompt = PROMPT_KK if (lang == "kk" and model is _whisper_kk) else PROMPT_RU
 
     def run(vad: bool, language: str | None):
         segments, info = model.transcribe(
@@ -146,8 +193,9 @@ def model_status() -> dict:
     return {"deepfake_model": DEEPFAKE_MODEL, "deepfake_arch": "wav2vec2",
             "deepfake_loaded": _df_pipe is not None, "deepfake_error": _df_error,
             "whisper_model": WHISPER_MODEL, "whisper_loaded": _whisper is not None, "whisper_error": _wh_error,
+            "whisper_kk_model": WHISPER_MODEL_KK, "whisper_kk_loaded": _whisper_kk is not None, "whisper_kk_error": _wh_kk_error,
             "models_disabled": DISABLE_MODELS}
 
 
 def warmup():
-    _get_deepfake(); _get_whisper()
+    _get_deepfake(); _get_whisper(); _get_whisper_kk()

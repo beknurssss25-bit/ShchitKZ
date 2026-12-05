@@ -389,7 +389,7 @@ async def analyze_audio(file: UploadFile = File(...), session_id: str = Form("")
         raise HTTPException(400, "Не удалось прочитать аудио (нужен WAV 16 кГц или OGG/MP3)")
 
     def work():
-        return aa.deepfake_probability(audio), aa.transcribe(audio)
+        return aa.deepfake_probability(audio), aa.transcribe(audio, language=lang if lang in ("ru", "kk") else None)
     deepfake_prob, (transcript, detected_lang) = await asyncio.to_thread(work)
 
     # накапливаем расшифровку по сессии (звонок режется на куски по 5 с)
