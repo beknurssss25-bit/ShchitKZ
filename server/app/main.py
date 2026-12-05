@@ -52,7 +52,8 @@ async def lifespan(_app):
     yield
 
 
-app = FastAPI(title="Щит от мошенников KZ", version="1.0.0", lifespan=lifespan)
+SERVER_VERSION = "2.5.9"
+app = FastAPI(title="Щит от мошенников KZ", version=SERVER_VERSION, lifespan=lifespan)
 # CORS: приложению Android он не нужен, а страница сервера (/) обращается к API со своего же адреса.
 # Поэтому по умолчанию CORS выключен. Если понадобится своя веб-страница на другом домене —
 # перечислите её адреса в SHIELD_CORS_ORIGINS (через запятую), «*» не используется.
@@ -123,7 +124,7 @@ def _disposable_info(norm: str) -> dict:
 
 @app.get("/health")
 def health():
-    return {"ok": True, "models": aa.model_status(), "virustotal_configured": uc.vt_configured(),
+    return {"ok": True, "version": SERVER_VERSION, "models": aa.model_status(), "virustotal_configured": uc.vt_configured(),
             "getcontact_configured": gc.configured(), "media": mc.models_status(),
             "features": {"check_media": mc.available(), "voice_note": not aa.DISABLE_MODELS,
                          "voice_auth": voice_auth.ENABLED, "receipt_noqr": True},

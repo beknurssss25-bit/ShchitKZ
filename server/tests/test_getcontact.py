@@ -29,6 +29,7 @@ def joj_key(monkeypatch):
 
 def test_no_key_returns_fallback(monkeypatch):
     monkeypatch.delenv("JOJ_API_KEY", raising=False)
+    monkeypatch.setenv("GETCONTACT_WEB", "0")   # веб-режим выключен => прежнее поведение
     r = client.get("/check-getcontact", params={"phone": "+77015551234"}).json()
     assert r["ok"] is False
     assert r["message_ru"] == "Getcontact: проверка недоступна"

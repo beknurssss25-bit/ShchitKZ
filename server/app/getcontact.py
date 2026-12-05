@@ -4,7 +4,8 @@
 https://jojapi.com/hub/api/getcontact). Авторизация: заголовок X-JoJAPI-Key
 (https://docs.jojapi.com/consumers/api-keys). Номер — E.164, параметр phone (как в OpenAPI JoJ).
 Таймаут 3 с; при любой ошибке — «Getcontact: проверка недоступна».
-Ключ: переменная JOJ_API_KEY (не обязателен: без ключа сразу fallback).
+Ключ: переменная JOJ_API_KEY (не обязателен: без ключа — публичные страницы, getcontact_web.py;
+GETCONTACT_WEB=0 выключает и их, тогда сразу fallback no_key).
 База: JOJ_BASE_URL, по умолчанию https://jojapi.net.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from . import getcontact_web
 from .number_risk import normalize
 
 TIMEOUT_SEC = 3.0
@@ -112,7 +114,10 @@ def lookup(phone: str, *, fetch=None, timeout: float = TIMEOUT_SEC) -> dict:
         return _fallback("bad_phone")
     key = _key()
     if not key:
-        return _fallback("no_key")
+        # 2.5.9: без ключа JoJ — публичные страницы номеров getcontact.com (см. getcontact_web.py)
+        if os.environ.get("GETCONTACT_WEB", "1") == "0":
+            return _fallback("no_key")
+        return getcontact_web.lookup(norm)
     url = _base() + JOJ_PATH + "?" + urllib.parse.urlencode({"phone": norm})
     headers = {"Accept": "application/json", "X-JoJAPI-Key": key}
     try:

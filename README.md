@@ -13,7 +13,7 @@
 
 Клиент написан на **Kotlin**, сервер — на **Python (FastAPI)**. Рабочий проект: [https://beknurrr-shield-kz.hf.space](https://beknurrr-shield-kz.hf.space).
 
-Версия исходников в этом репозитории — **2.5.8** (`versionCode` 26), с офлайн-моделями на телефоне.
+Версия исходников в этом репозитории — **2.5.9** (`versionCode` 27), с офлайн-моделями на телефоне.
 
 Проект для **INNOFEST Kyzylorda 2026**, секция AI Software Development.
 
