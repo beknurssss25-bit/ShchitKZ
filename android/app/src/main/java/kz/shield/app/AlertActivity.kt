@@ -36,6 +36,27 @@ class AlertActivity : AppCompatActivity() {
     private var timerView: TextView? = null
     private val checkTimer = NumberCheckUi.Timer()
     private val handler = Handler(Looper.getMainLooper())
+    // 2.5.11: автопроверка на громкой связи — опрос громкой связи ~15 с, пока экран виден (из фона микрофонный сервис запускать нельзя)
+    private var autoSpeaker = false
+    private var autoDeadline = 0L
+    private var resumed = false
+    private val autoTick = object : Runnable {
+        override fun run() {
+            try {
+                if (!autoSpeaker || !resumed) return
+                if (MonitorBus.running) { autoSpeaker = false; return }
+                if (AutoSpeaker.speakerOn(this@AlertActivity)) {
+                    autoSpeaker = false
+                    if (ContextCompat.checkSelfPermission(this@AlertActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startMonitor()
+                    return
+                }
+                if (System.currentTimeMillis() < autoDeadline) handler.postDelayed(this, 1000) else autoSpeaker = false
+            } catch (t: Throwable) {
+                autoSpeaker = false
+                try { CallHistory.handled(this@AlertActivity, "autoSpeaker.tick", t, number) } catch (_: Throwable) { }
+            }
+        }
+    }
     private val ticker = object : Runnable {
         override fun run() {
             if (!checkTimer.running) return
@@ -73,7 +94,22 @@ class AlertActivity : AppCompatActivity() {
         if (i.getBooleanExtra("savedContact", false) || !contactNameExtra.isNullOrBlank() || level == "saved") {
             level = "saved"
         }
+        if (i.getBooleanExtra("auto_speaker", false)) beginAutoSpeaker()
         render()
+    }
+
+    private fun beginAutoSpeaker() {
+        try {
+            AutoSpeaker.cancelNotification(this)
+            if (!Prefs.autoSpeaker(this) || MonitorBus.running) return
+            autoSpeaker = true
+            autoDeadline = System.currentTimeMillis() + AutoSpeaker.WINDOW_MS
+            handler.removeCallbacks(autoTick)
+            if (resumed) handler.post(autoTick)
+        } catch (t: Throwable) {
+            autoSpeaker = false
+            try { CallHistory.handled(this, "autoSpeaker.begin", t, number) } catch (_: Throwable) { }
+        }
     }
 
     override fun onStart() {
@@ -86,10 +122,14 @@ class AlertActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        resumed = true
         armTimer()
+        if (autoSpeaker) { handler.removeCallbacks(autoTick); handler.post(autoTick) }
     }
 
     override fun onPause() {
+        resumed = false
+        handler.removeCallbacks(autoTick)
         stopTimer()
         super.onPause()
     }

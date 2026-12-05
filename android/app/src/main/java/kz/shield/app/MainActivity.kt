@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import android.app.NotificationManager
 import android.app.role.RoleManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -14,16 +15,34 @@ import android.view.View
 import android.widget.Toast
 import android.widget.LinearLayout
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.journeyapps.barcodescanner.ScanOptions
 
 class MainActivity : AppCompatActivity() {
     private var connBox: LinearLayout? = null
 
-    private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { render() }
+    // 2.5.11: вопрос про автопроверку на громкой связи показываем один раз, после системных диалогов первого запуска
+    private var permPending = false
+    private var roleOpen = false
+    private var askShown = false
+
+    private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        roleOpen = false
+        render()
+        maybeAskAutoSpeaker()
+    }
     private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         PostCallPrompt.register(this)
         requestRoleIfNeeded()
+        permPending = false
+    }
+    private val micLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) {
+            Prefs.setAutoSpeaker(this, false)
+            Toast.makeText(this, S.t("perm_mic"), Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +52,7 @@ class MainActivity : AppCompatActivity() {
             // READ_CONTACTS нужен, чтобы звонки от сохранённых людей вообще не трогать. Без него приложение тоже работает.
             val perms = mutableListOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.RECORD_AUDIO, Manifest.permission.READ_CONTACTS)
             if (Build.VERSION.SDK_INT >= 33) perms += Manifest.permission.POST_NOTIFICATIONS
+            permPending = true
             permLauncher.launch(perms.toTypedArray())
         }
     }
@@ -41,6 +61,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         PostCallPrompt.register(this)
         render()
+        maybeAskAutoSpeaker()
         // Сверяем адрес с каналом; если появился новый — перерисовываем (пропадает плашка «адрес не настроен»).
         val before = Prefs.serverUrl(this)
         AutoServer.recheckAsync(this) { runOnUiThread { try { if (!isFinishing && Prefs.serverUrl(this) != before) render() } catch (_: Throwable) { } } }
@@ -54,9 +75,34 @@ class MainActivity : AppCompatActivity() {
     fun requestRoleIfNeeded() {
         if (Build.VERSION.SDK_INT >= 29) {
             val rm = getSystemService(RoleManager::class.java)
-            if (rm.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING) && !rm.isRoleHeld(RoleManager.ROLE_CALL_SCREENING))
+            if (rm.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING) && !rm.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
+                roleOpen = true
                 roleLauncher.launch(rm.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
+            }
         }
+    }
+
+    /** Один раз после установки/обновления: крупный вопрос «Включить автопроверку на громкой связи?». До ответа настройка выключена. */
+    private fun maybeAskAutoSpeaker() {
+        if (askShown || permPending || roleOpen || isFinishing || isDestroyed) return
+        if (Prefs.autoSpeakerAsked(this)) return
+        askShown = true
+        val body = android.widget.TextView(this).apply {
+            text = S.t("auto_spk_consent"); textSize = 20f
+            setPadding(Ui.dp(this@MainActivity, 24), Ui.dp(this@MainActivity, 12), Ui.dp(this@MainActivity, 24), Ui.dp(this@MainActivity, 8))
+        }
+        AlertDialog.Builder(this)
+            .setTitle(S.t("auto_spk_setting"))
+            .setView(body)
+            .setCancelable(false)
+            .setPositiveButton(S.t("auto_spk_on")) { _, _ ->
+                Prefs.setAutoSpeakerAsked(this)
+                Prefs.setAutoSpeaker(this, true)
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
+                    micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+            .setNegativeButton(S.t("auto_spk_later")) { _, _ -> Prefs.setAutoSpeakerAsked(this) }
+            .show()
     }
 
     /** Android 14+: без этого разрешения вместо красного экрана придёт обычное уведомление. */

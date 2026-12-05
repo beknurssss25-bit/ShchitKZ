@@ -1,8 +1,10 @@
 package kz.shield.app
 
+import android.Manifest
 import android.app.NotificationManager
 import android.app.role.RoleManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -10,11 +12,21 @@ import android.widget.LinearLayout
 import android.provider.Settings
 import android.widget.CompoundButton
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.material.materialswitch.MaterialSwitch
 
 class SettingsActivity : AppCompatActivity() {
     private var statusLine: android.widget.TextView? = null
+    private var autoSpkSwitch: MaterialSwitch? = null
+    private val micLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) {
+            Prefs.setAutoSpeaker(this, false)
+            autoSpkSwitch?.isChecked = false
+            Toast.makeText(this, S.t("perm_mic"), Toast.LENGTH_LONG).show()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -121,6 +133,22 @@ class SettingsActivity : AppCompatActivity() {
             addView(vg)
             addView(Ui.caption(this@SettingsActivity, S.t("vg_setting_sub")).apply { setPadding(0, Ui.dp(this@SettingsActivity, 6), 0, 0) })
             addView(Ui.button(this@SettingsActivity, S.t("m_vg"), Ui.GREY, R.drawable.ic_mic) { startActivity(Intent(this@SettingsActivity, VoiceGuardActivity::class.java)) })
+        })
+
+        // 2.5.11: автопроверка на громкой связи (включить/выключить позже; первый раз спрашиваем при запуске приложения)
+        val asp = MaterialSwitch(this).apply {
+            text = S.t("auto_spk_setting"); textSize = 15f; setTextColor(Ui.INK); isChecked = Prefs.autoSpeaker(this@SettingsActivity)
+            setOnCheckedChangeListener { _: CompoundButton, v: Boolean ->
+                Prefs.setAutoSpeaker(this@SettingsActivity, v)
+                Prefs.setAutoSpeakerAsked(this@SettingsActivity)
+                if (v && ContextCompat.checkSelfPermission(this@SettingsActivity, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
+                    micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+        }
+        autoSpkSwitch = asp
+        col.addView(Ui.card(this, Ui.SURFACE).apply {
+            addView(asp)
+            addView(Ui.caption(this@SettingsActivity, S.t("auto_spk_setting_sub")).apply { setPadding(0, Ui.dp(this@SettingsActivity, 6), 0, 0) })
         })
 
         if (Build.VERSION.SDK_INT >= 29) col.addView(Ui.button(this, S.t("role_btn"), Ui.BLUE, R.drawable.ic_verified) {

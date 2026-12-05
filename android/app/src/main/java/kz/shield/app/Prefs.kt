@@ -80,6 +80,12 @@ object Prefs {
     fun voiceGuard(c: Context) = sp(c).getBoolean("voice_guard", false)
     fun setVoiceGuard(c: Context, v: Boolean) = sp(c).edit().putBoolean("voice_guard", v).apply()
 
+    /** 2.5.11: «Автопроверка на громкой связи» — по умолчанию ВЫКЛЮЧЕНО, пока человек не ответит на вопрос при запуске. */
+    fun autoSpeaker(c: Context) = sp(c).getBoolean("auto_speaker", false)
+    fun setAutoSpeaker(c: Context, v: Boolean) = sp(c).edit().putBoolean("auto_speaker", v).apply()
+    fun autoSpeakerAsked(c: Context) = sp(c).getBoolean("auto_speaker_asked", false)
+    fun setAutoSpeakerAsked(c: Context) = sp(c).edit().putBoolean("auto_speaker_asked", true).apply()
+
     fun autoBlock(c: Context) = sp(c).getBoolean("auto_block", false)
     fun setAutoBlock(c: Context, v: Boolean) = sp(c).edit().putBoolean("auto_block", v).apply()
 

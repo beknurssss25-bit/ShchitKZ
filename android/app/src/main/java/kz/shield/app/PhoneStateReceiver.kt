@@ -16,10 +16,13 @@ class PhoneStateReceiver : BroadcastReceiver() {
                 TelephonyManager.EXTRA_STATE_RINGING -> {
                     val n = intent.getStringExtra("incoming_number") ?: ""
                     CallHistory.onRinging(c, n)
+                    AutoSpeaker.noteRinging(c, n)
                     // Запасной путь, если CallScreeningService не сработал: классификатор на гудке.
                     try { IncomingCallGuard.start(c, n) } catch (_: Throwable) { }
                 }
-                TelephonyManager.EXTRA_STATE_IDLE -> PostCallPrompt.onCallEnded(c)
+                // 2.5.11: звонок принят -> автопроверка на громкой связи (если включена в настройках)
+                TelephonyManager.EXTRA_STATE_OFFHOOK -> AutoSpeaker.onOffhook(c)
+                TelephonyManager.EXTRA_STATE_IDLE -> { AutoSpeaker.clearRing(c); PostCallPrompt.onCallEnded(c) }
             }
         } catch (t: Throwable) {
             try { CallHistory.handled(c, "PhoneStateReceiver", t) } catch (_: Throwable) { }

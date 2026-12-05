@@ -156,6 +156,7 @@ object IncomingCallGuard {
      * Классификатор выполняется синхронно; сеть — в фоне.
      */
     fun start(c: Context, number: String, hid: Long = -1L, direction: String = ""): NumberCheck.Verdict? {
+        if (direction != "out") AutoSpeaker.noteRinging(c, number)
         if (!claim(number)) return lastLocal
         return run(c.applicationContext, number, hid, direction)
     }
